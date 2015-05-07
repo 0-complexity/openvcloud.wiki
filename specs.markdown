@@ -98,11 +98,26 @@ Not only the UI for the signup should be removed, this functionality should also
 
 ### [Remove chat assistance](https://youtrack.incubaid.com/issue/0C-55)
 
+## [GIG branding for mountaintop](https://youtrack.incubaid.com/issue/0C-48)
 
+### [Change page header](https://youtrack.incubaid.com/issue/0C-63)
+
+Remove MS1 logo and dark background, change to http://www.greenitglobe.com style
+
+### [Change "Space with earth" background](https://youtrack.incubaid.com/issue/0C-64)
+
+Replace with Mountaintop background like https://extranet-gig.aydo.com
+
+### [Change page title](https://youtrack.incubaid.com/issue/0C-66)
+
+Change to "OpenvCloud"
+
+![PageTitle](https://git.aydo.com/uploads/0-complexity/openvcloud/5c0cb56cc8/PageTitle.png)
 
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
 
 Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
+
 
