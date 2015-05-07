@@ -118,11 +118,34 @@ Change to "OpenvCloud"
 
 ![Copyright](https://git.aydo.com/uploads/0-complexity/openvcloud/f3c79e35c4/Copyright.png)
 
+## [Integrate openvstorage with mountaintop](https://youtrack.incubaid.com/issue/0C-47)
+
+Currently the mountaintop software stack uses qcow2 files as volumes for virtual machines.
+Instead of these qcow2 files, the openvstorage volumes should be used.
+
+Concept:
+
+* Our current images are converted to openvstorage volumes.
+* At vm creation, instead of creating a new qcow file pointing to the master image, a new openvstorage volume is created pointing to the master volume (should be done through the api).
+* KVM is started to work with raw files (=the openvstorage volume just created)
+* Snapshots are created using the openvstorage api.
+* Templates are snapshots on openvstorage of existing volumes
+
+Even though openvstorage does not rely on the volumes being created on the same node as where the hypervisor runs, this does benefit initial performance. This means the current implementation that executes the creation of the volume on the same node as the hypervisor that is going to run the vm should stay in place.
+
+Documentation: http://doc.openvstorage.com
+
+According to Stefaan, the api is probably not sufficient and the python libs can be used:
+http://epydocs.openvstorage.com/stable/lib/
+
+### [Procedure for converting qcow images to openvstorage volumes](https://youtrack.incubaid.com/issue/0C-60)
+
+In order to convert our current machine templates, a procedure is needed to convert them to base images on the openvstorage system.
+
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
 
 Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
-
 
 
