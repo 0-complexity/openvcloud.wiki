@@ -114,10 +114,15 @@ Change to "OpenvCloud"
 
 ![PageTitle](https://git.aydo.com/uploads/0-complexity/openvcloud/5c0cb56cc8/PageTitle.png)
 
+### [Remove the copyright footer](https://youtrack.incubaid.com/issue/0C-67)
+
+![Copyright](https://git.aydo.com/uploads/0-complexity/openvcloud/f3c79e35c4/Copyright.png)
+
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
 
 Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
+
 
 
