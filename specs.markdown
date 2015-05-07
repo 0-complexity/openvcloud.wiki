@@ -118,6 +118,12 @@ Change to "OpenvCloud"
 
 ![Copyright](https://git.aydo.com/uploads/0-complexity/openvcloud/f3c79e35c4/Copyright.png)
 
+### [Replace MS1 blue](https://youtrack.incubaid.com/issue/0C-72)
+
+Proposition: replace with #345E79;
+
+Search in the CSS for the MS1 blue, and replace it all (Titles, menubar, table headers)
+
 ## [Integrate openvstorage with mountaintop](https://youtrack.incubaid.com/issue/0C-47)
 
 Currently the mountaintop software stack uses qcow2 files as volumes for virtual machines.
@@ -142,8 +148,7 @@ http://epydocs.openvstorage.com/stable/lib/
 
 In order to convert our current machine templates, a procedure is needed to convert them to base images on the openvstorage system.
 
-## [Install an OpenvCloud environment through At Your Service](https://git.aydo.com/0-complexity/openvcloud/wikis/openvcloud-deployment)
-[story on youtrack](https://youtrack.incubaid.com/issue/0C-50)
+## [Install an OpenvCloud environment through At Your Service](https://youtrack.incubaid.com/issue/0C-50)
 
 ### [Install management in Mothership1](https://youtrack.incubaid.com/issue/0C-51)
 
@@ -164,4 +169,3 @@ Open questions:
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
 
 Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
-
