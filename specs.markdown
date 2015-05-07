@@ -8,5 +8,6 @@ https://git.aydo.com/0-complexity/openvcloud
 
 General tasks
 =============
-###[Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
+### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
+
 Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
