@@ -50,6 +50,7 @@ On the Quick Tutorial
 ![DesktopDeckMain](https://git.aydo.com/uploads/0-complexity/openvcloud/cba9580d06/DesktopDeckMain.png)
 
 * Remove from the Quick Tutorial
+
 ![DesktopDeckQuickTutorial](https://git.aydo.com/uploads/0-complexity/openvcloud/ec116410fe/DesktopDeckQuickTutorial.png)
 
 ## General tasks
