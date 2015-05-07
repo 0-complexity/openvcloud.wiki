@@ -53,6 +53,22 @@ On the Quick Tutorial
 
 ![DesktopDeckQuickTutorial](https://git.aydo.com/uploads/0-complexity/openvcloud/ec116410fe/DesktopDeckQuickTutorial.png)
 
+### [Remove Application Deck](https://youtrack.incubaid.com/issue/0C-61)
+
+* Remove application Deck from the Knowledge base
+
+![ApplicationDeckKB](https://git.aydo.com/uploads/0-complexity/openvcloud/710012d540/ApplicationDeckKB.png)
+
+* Remove application Deck from the right menu
+* Remove application Deck from the home page
+
+![ApplicationDeckMain](https://git.aydo.com/uploads/0-complexity/openvcloud/ab232323f6/ApplicationDeckMain.png)
+
+* Remove application Deck from the quick tutorial
+
+![QuickTutorialApplicationDeck](https://git.aydo.com/uploads/0-complexity/openvcloud/782fd988be/QuickTutorialApplicationDeck.png)
+
+
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
