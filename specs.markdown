@@ -38,8 +38,18 @@ On the Quick Tutorial
 
 ![QuickTutorialBilling](https://git.aydo.com/uploads/0-complexity/openvcloud/d96f09e6ee/QuickTutorialBilling.png)
 
+
+### [Remove "Or signup" on the login page](https://youtrack.incubaid.com/issue/0C-65)
+
+(https://git.aydo.com/uploads/0-complexity/openvcloud/5b80dfed09/SignupAtLoginPage.png)
+
+
+
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
 
-Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
+Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud![SignupAtLoginPage]
+
+
+
