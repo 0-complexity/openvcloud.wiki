@@ -88,16 +88,21 @@ On the knowledge base:
 
 ### [Remove "Sign up" functionality](https://youtrack.incubaid.com/issue/0C-57)
 
-In a private context, no self sign is desired.
+In a private context, no self sign up is desired.
 
 User management can be done through the admin portal, no need for user administration pages in mountaintop UI itself.
 
 Not only the UI for the signup should be removed, this functionality should also be removed from the rest api.
+
+### [Remove public pages (immediately go to login page)](https://youtrack.incubaid.com/issue/0C-56)
+
+### [Remove chat assistance](https://youtrack.incubaid.com/issue/0C-55)
+
+
 
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
 
 Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
-
 
