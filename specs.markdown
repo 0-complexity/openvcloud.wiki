@@ -43,7 +43,14 @@ On the Quick Tutorial
 
 ![SignupAtLoginPage](https://git.aydo.com/uploads/0-complexity/openvcloud/5b80dfed09/SignupAtLoginPage.png)
 
+### [Remove Desktop Deck](https://youtrack.incubaid.com/issue/0C-62)
 
+* Remove from the Home page
+* Remove from the Right Menu
+![DesktopDeckMain](https://git.aydo.com/uploads/0-complexity/openvcloud/cba9580d06/DesktopDeckMain.png)
+
+* Remove from the Quick Tutorial
+![DesktopDeckQuickTutorial](https://git.aydo.com/uploads/0-complexity/openvcloud/ec116410fe/DesktopDeckQuickTutorial.png)
 
 ## General tasks
 
