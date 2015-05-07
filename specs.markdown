@@ -69,14 +69,27 @@ On the Quick Tutorial
 ![QuickTutorialApplicationDeck](https://git.aydo.com/uploads/0-complexity/openvcloud/782fd988be/QuickTutorialApplicationDeck.png)
 
 
+### [Remove S3](https://youtrack.incubaid.com/issue/0C-58)
+
+No S3 will installed on the OpenvCloud box. As such this functionality needs to be removed both from the UI and from the rest API.
+* Remove the Storage rest API
+* Remove the link to the Storage API documentation
+* Remove the Storage Deck from the menu
+* Remove the Storage Deck from Getting Started
+
+![RemoveS3](https://git.aydo.com/uploads/0-complexity/openvcloud/4b09d0a03f/RemoveS3.png)
+
+On the knowledge base:
+* Remove the Storage Deck menu item
+* Remove the S3 windows client item in technical questions
+
+![RemoveS3KB](https://git.aydo.com/uploads/0-complexity/openvcloud/c56c3e2f46/RemoveS3KB.png)
+
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
 
 Fork the current MS1 implementation to https://git.aydo.com/0-complexity/openvcloud
-
-
-
 
 
 
