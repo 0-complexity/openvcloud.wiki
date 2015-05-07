@@ -142,7 +142,8 @@ http://epydocs.openvstorage.com/stable/lib/
 
 In order to convert our current machine templates, a procedure is needed to convert them to base images on the openvstorage system.
 
-## [Install an OpenvCloud environment through At Your Service](https://youtrack.incubaid.com/issue/0C-50)
+## [Install an OpenvCloud environment through At Your Service](https://git.aydo.com/0-complexity/openvcloud/wikis/openvcloud-deployment)
+[story on youtrack](https://youtrack.incubaid.com/issue/0C-50)
 
 ### [Install management in Mothership1](https://youtrack.incubaid.com/issue/0C-51)
 
