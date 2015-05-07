@@ -6,6 +6,38 @@ Sellable box with gig branded Mountaintop, OpenvStorage and a management layer i
 Git repository:
 https://git.aydo.com/0-complexity/openvcloud
 
+## [Trim mountaintop functionality for use in non public cloud environment](https://youtrack.incubaid.com/issue/0C-49)
+
+### [Adapt Billing](https://youtrack.incubaid.com/issue/0C-59)
+
+Even though in this version "Billing" does not make much sense, having an overview of the consumption is still nice. As such, most of the current billing visualization and the payment flows have to be removed.
+
+* Internally, set the price of all items (space, machines, disks) to 0
+
+On the billing page:
+* Change "Billing" menu item to "Consumption"
+* Remove "Balance & Usage" Block
+* Remove paypal payment api
+* Remove "History" title
+* Remove "Amount, credit and status colums"
+
+![BillingChanges](https://git.aydo.com/uploads/0-complexity/openvcloud/d3fa007c5d/BillingChanges.png)
+
+On the usage report page:
+* Remove the costs on accountlevel, spacelevel and machinelevel
+
+![UsageReportChanges](https://git.aydo.com/uploads/0-complexity/openvcloud/24b249d93d/UsageReportChanges.png)
+
+On the Knowledge Base:
+* Remove the entire billing section
+
+![BillingKB](https://git.aydo.com/uploads/0-complexity/openvcloud/652bcd6927/BillingKB.png)
+
+On the Quick Tutorial
+* Remove the billing explanation on the cloudspace tab
+
+![QuickTutorialBilling](https://git.aydo.com/uploads/0-complexity/openvcloud/d96f09e6ee/QuickTutorialBilling.png)
+
 ## General tasks
 
 ### [Fork Mountaintop codebase](https://youtrack.incubaid.com/issue/0C-69)
