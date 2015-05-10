@@ -25,7 +25,7 @@ Bootstrapping of a box node is done by downloading a bash script from management
 The script will then
 - pull ssh key
 - initiate autossh connection to management environment. Make sure the connection restart in case of failure
-- to secure this procedure, management environment provide web service for box node bootstrap.  
+- to secure this procedure, management environment provide [web service](https://youtrack.incubaid.com/issue/0C-73) for box node bootstrap.  
 when user want to had a node, web service generate an URL to the bootstrap script and a token.
 the user download this script from the Box node, the web service check validity of token and allow download or not. (same flow as safekeeper cc Rob)
 
