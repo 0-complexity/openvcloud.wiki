@@ -12,7 +12,7 @@ Steps :
 - Installation on MS1 node  
 - This scrip is run on the two management nodes to have identical environment on both side.
 - AYS config repo is located inside these management nodes.
- - use rsync or git  (?) to keep both config repo synced
+ - use rsync or git  (?) to [keep both config repo synced](https://youtrack.incubaid.com/issue/0C-74)
 - Firewall configuration to only allow cpu nodes to access
 
 ### DNS :
