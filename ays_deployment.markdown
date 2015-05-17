@@ -1,0 +1,283 @@
+# test env
+- HP blade system (ssd only): CPU nodes
+- storage nodes (SATA disks): stor nodes
+
+# SSH enabled SAL's
+
+- ssh enabled SAL's
+	- all under j.ssh.$name
+	- with factory classes
+	- the first ones required are for openwrt and all start with uci_... 
+		- uci stands for the configuration system used in openwrt 
+	- each SSH enabled SAL does remote configuration of certain base components like dnsmasq, nginx, ...
+
+```
+sshconnection=j.ssh.get(ipaddr,passwd=None,key=None)
+j.ssh.disklayout.get(sshconnection)
+j.ssh.uci_dhcp.get(... #this would be specific for openwrt
+```  
+the ssh connection is a fabric instance with key or passwd filled in & check done of working connection (there is already code for this in jumpscale)
+
+- disk manager SAL (written for ubuntu)
+	- in python create a library which uses SSH to manipulate disks & partitions
+	- principles
+		- we put .disk.hrd on each partition once configured 
+				- which has info
+					- protected: 1 or 0
+					- type: root, data, tmp  
+					- filesystem: btrfs, ext4, ntfs, fat32
+					- mountpath: ...
+					- devicename: ...
+		- this .disk.hrd file is used to determine if partition can be removed or full disk (when no protected partitions)
+	- work with factory class
+		- j.ssh.disklayout.get(sshconnection) 
+	- methods on SAL
+		- erase(force=False)
+			- check is ubuntu 
+			- over ssh find all disks
+			- over ssh find all partitions on disk
+			- per partition find .disk.hrd
+			- if partition protected: don't do anything unless if force==True
+			- if partition non protected: clear
+			- if disk no partitions which are protected: 
+				- clear disk (remove all partitions)
+				- clear boot sector
+				- make sure disk is as new to be used
+		- getinfo
+			- over ssh find all disks
+			- over ssh find all partitions on disk
+			- per partition find .disk.hrd
+			- return all info in dict as found in .disk.hrd files
+			- structure
+				- {$device:[hrd,...],...}
+				- if no hrd found do None
+				- e.g.
+					- {"sda":[anhrd,None,None],"sdb":...}
+					- this would mean found 3 partitions but only the first one had the hrd
+		- format (partition_device_name,diskhrd)
+			- check partition exists if not and space on disk is free create
+			- format partition as required
+			- write .hrd on that partition
+		- deletepartition (partition_device_name)
+		- configureMount
+			- write fstab with required mount info
+		- mount
+		   - mount required disks as specified in the .disk.hrd
+
+- DNS SAL (openwrt)
+	- configure dnsmasq, all over ssh
+	- limited support now e.g. A records
+	- work with factory class
+		- j.ssh.uci_dns.get(sshconnection) 
+	- methods on SAL
+		- erase
+		- addArecord(...
+		- deleteArecord(...
+
+- DHCP SAL (openwrt)
+	- configure dhcp server, all over ssh
+	- limited support now e.g. boot to pxe
+	- work with factory class
+		- j.ssh.uci_dhcp.get(sshconnection) 
+	- methods on SAL
+		- erase
+		- add(...
+		- delete(...
+		- boot(...
+		- reload
+
+- NGINX SAL
+	- configure nginx server, all over ssh
+	- limited support now e.g. just expose directory
+	- work with factory class
+		- j.ssh.nginx.get(sshconnection,configpath="/etc/nginx") 
+	- methods on SAL
+		- erase
+		- add(...
+		- delete(...
+		- addconfig(... #push nginx configuration file to server and make sure it gets included when loading)
+		- reload
+
+- FTP server SAL (for openwrt)
+	- configure chosen ftp server, all over ssh
+	- limited support now e.g. just expose directory
+	- work with factory class
+		- j.ssh.uci_ftp.get(sshconnection) 
+	- methods on SAL
+		- erase
+		- add(...
+		- delete(...
+		- reload
+
+- NFS server SAL (for openwrt)
+	- configure nfs server, all over ssh
+	- limited support now e.g. just expose directory
+	- work with factory class
+		- j.ssh.uci_nfs.get(sshconnection) 
+	- methods on SAL
+		- erase
+		- add(...
+		- delete(...
+		- reload
+
+- SSH server SAL
+	- configure ssh server, all over ssh
+	- work with factory class
+		- j.ssh.server.get(sshconnection) 
+	- methods on SAL
+		- erase
+		- addkey(...
+		- deletekey(...
+		- disableNonKeyAccess(...
+		- reload(...
+
+- ufw SAL
+	- configure ufw firewall, all over ssh	- work with factory class
+		- j.ssh.ufw.get(sshconnection) 
+	- methods on SAL
+		- portopen
+		- portclose
+		- closeAll(exceptions=[22])
+	
+- ucifw SAL = uci is config mgmt for openwrt
+	- configure ufw firewall, all over ssh	- work with factory class
+		- j.ssh.uci_fw.get(sshconnection) 
+	- methods on SAL
+		- portopen
+		- portclose
+		- closeAll(exceptions=[22])
+
+- ucinet SAL = uci enabled config mgmt for network
+	- configure uci based network configuration of openwrt, all over ssh	- work with factory class
+		- j.ssh.uci_net.get(sshconnection) 
+	- methods on SAL
+		- nicList(
+			- return nic's found with mac address 
+		- ipGet(device)
+			- return mac address info
+			- return ip address info   
+		- ipSet(device,ipaddr,mask,gw)
+		- nsGet()
+			- get info relevant to nameserver
+		- nsSet(...)  
+		- reset(device,ipaddr,mask,gw,nameserver)
+			- remove all ip addr configuration appart from the one mentioned in args to this method
+
+- ubuntunet SAL = basic config mgmt for network for ubuntu
+	- like ucinet sal but now for ubuntu
+
+- diskserver SAL 
+	- disk server is running rockstor & rockstor has rest api
+	- use aoe (ata over ethernet) to expose image file (be target)
+	- image file is hosted on filesystems in rockstor
+		- this provides snapshotting, remote send, ... 	- methods
+		- vdisksList(storpath="/mnt/disktargets/")
+			- see which images found which are exposed over aoe
+		- vdiskCreate(storpath="/mnt/disktargets/mytest/disk1.aoe",size="10")
+			- will create image file
+			- will expose image file 
+		- vdiskDelete(...
+		- vdiskMount(...
+			- mount locally 
+
+# @ys boot/install system
+
+- boot/install server (openwrt based)
+    - components
+	    - ssh server
+	    - pxe boot env (tftp, dhcp)
+	    - dns (by means of dnsmasq)
+	    - nfs, web & ftp server
+	    - hosts required ubuntu repositories
+	    - hosts 911 
+	    - create mini webservice (use swagger) 
+    - how to build this appliance
+    	 - @ys
+    	 - start from openwrt base image with SSH installed
+    	 - @ys sshnode points to this openwrt
+    	 - @ys bootnode (new @ys) (link to sshnode)
+ 	      	- params: gridname, gridnr  (2bytes int translates to iprange as specified below e.g 256 : 255.1, e.g. 10: 0.10 ) 
+    	 	- install action: 
+    	 	    - install all required components (see above)
+    	 	    - configure dns, pxe, ...
+    	 	    - put required config files on a git repo use @ys to have them locally on machine used to install bootnode from (use recipe)
+    	 	    - use templates & scp to push them to the openwrt boot server
+    	 	    - download (rsync?) required repo's & other images from central server(s)
+    	   - implement the monitoring method to check the cifs, ftp, dns ...
+    	   - configuration 
+    	 	    - ip addr range: 10.$gridnr.$gridnrpart2.0/255
+    	 	    - hostname: $gridname
+    	 	    - dns: $cpuX.$gridname.aydo.com (X is 001,002, ... 011, ... 200)
+	    	   - ftp/web exposes /mnt/stor
+	    	   - std login/passwd $gridname:$gridnr for ftp shows stor
+	    	   - there is no private info on /mnt/stor 
+	- result
+		- an openwrt virtual machine or physical small appliance using USB stick which can be used to boot/install a local network
+
+## how to use this boot service
+
+- all through @ys
+- create racktivity @ys
+    - params: ipaddr/passwd 
+- create disklayout @ys
+    - params
+        - rootsize = 10  (10 gb is standard)
+    - linked to sshnode  
+    - method execute
+        - use ssh to partition disks as required
+        - use the disklayout SAL to erase & configure the disks
+        - such a disklayout is specific per type of installation
+- create node @ys to be used in combination with this boot/install server
+    - params: 
+        - name e.g. cpu001
+        - nr in ip range e.g. 1, 
+        - mac addr of first nic
+        - protect yes or no (when protect a flag is set on root disk after install of system)
+    - link to key to be used as root ssh key
+    - link to disklayout &ys
+    - install step 1
+        - configure boot server to know about this node =   
+        - configure DNS: A record cpu001 points to ip addr as specified (only use SSH for this to configure on bootserver)
+    - install step 2 
+        - configure boot server to boot this server in 911 mode
+        - this happens through configuring dhcp & reloading dhcp
+    - install step 3
+        - find relevant racktivity node, use racktivity SAL to power off/on the required node(server)
+        -  keep on pinging & then ssh test to see we can login to node 
+        -  check this is a 911 node (hostname = 911)
+        -  check mac addr of first nic= param (this to avoid mistakes!)
+    - install step 4
+        - call execute method on linked disklayout @ys
+        - this will make sure that all non protected partitions are formatted & ready to be used
+    - install step 5
+        - call mount method on disklayout sal
+        - expand required image coming from http on boot server onto root
+    - install step 6
+        - configure system with right SSH key
+        - remove root access if no key or any other account access 
+    - install step 7
+        - configure dhcp on boot/install node to allow this node to boot from local disk
+    - install step 8  
+        - reboot 911
+        - do ping/ssh test
+
+# bootstrap principle for testlab
+
+how to get a base to start from for further installation
+
+- @ys sshkey
+- @ys disklayout
+- @ys diskserver node
+	- are the 6 disk nodes
+	- is using http://rockstor.com/ with AOE see sal above
+	- put 6 disks in stripe in btrfs
+	- expose virtual disks (images) over AOE (Ata Over Ethernet)
+- @ys cpu node using the key & disk layout
+	- result is a cpu node to which we have ssh access
+	- our specific implementation of disklayout will use remote disks on diskserver when required
+- at this point a node e.g. cpu node is configured & has ssh access & disks configured properly
+- now use further @ys to configure required services
+ 
+ ## example install
+- 1 @YS configures 4 cpu nodes + 8 disks connected per cpu node, this is right configuration to test our first hyperconverged infrastructure, the result is 1 SSH key connection to all 4 cpu nodes
+- management on MS1 through @ys
