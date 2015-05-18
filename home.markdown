@@ -1,3 +1,3 @@
 - [Specs](https://git.aydo.com/0-complexity/openvcloud/wikis/specs)
-- [deployment](https://git.aydo.com/0-complexity/openvcloud/wikis/openvcloud-deployment)
+- [openvcloud deployment](https://git.aydo.com/0-complexity/openvcloud/wikis/openvcloud-deployment)
 - [ays deployment](https://git.aydo.com/0-complexity/openvcloud/wikis/ays_deployment)
