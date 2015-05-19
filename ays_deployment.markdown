@@ -11,58 +11,128 @@
         - uci stands for the configuration system used in openwrt 
     - each SSH enabled SAL does remote configuration of certain base components like dnsmasq, nginx, ...
 
-```
-sshconnection=j.ssh.get(ipaddr,passwd=None,key=None)
+```python
+sshconnection = j.remote.cuisine.connect(...)
 j.ssh.disklayout.get(sshconnection)
-j.ssh.uci_dhcp.get(... #this would be specific for openwrt
+j.ssh.uci_dhcp.get(sshconnection) # this would be specific for openwrt
 ```  
 the ssh connection is a fabric instance with key or passwd filled in & check done of working connection (there is already code for this in jumpscale)
 
 ## disk manager SAL (written for ubuntu)
-- in python create a library which uses SSH to manipulate disks & partitions
-- principles
-    - we put .disk.hrd on each partition once configured 
-            - which has info
-                - protected: 1 or 0
-                - type: root, data, tmp  
-                - filesystem: btrfs, ext4, ntfs, fat32
-                - mountpath: ...
-                - devicename: ...
-    - this .disk.hrd file is used to determine if partition can be removed or full disk (when no protected partitions)
-- work with factory class
-    - j.ssh.disklayout.get(sshconnection) 
-- methods on SAL
-    - erase(force=False)
-        - check is ubuntu 
-        - over ssh find all disks
-        - over ssh find all partitions on disk
-        - per partition find .disk.hrd
-        - if partition protected: don't do anything unless if force==True
-        - if partition non protected: clear
-        - if disk no partitions which are protected: 
-            - clear disk (remove all partitions)
-            - clear boot sector
-            - make sure disk is as new to be used
-    - getinfo
-        - over ssh find all disks
-        - over ssh find all partitions on disk
-        - per partition find .disk.hrd
-        - return all info in dict as found in .disk.hrd files
-        - structure
-            - {$device:[hrd,...],...}
-            - if no hrd found do None
-            - e.g.
-                - {"sda":[anhrd,None,None],"sdb":...}
-                - this would mean found 3 partitions but only the first one had the hrd
-    - format (partition_device_name,diskhrd)
-        - check partition exists if not and space on disk is free create
-        - format partition as required
-        - write .hrd on that partition
-    - deletepartition (partition_device_name)
-    - configureMount
-        - write fstab with required mount info
-    - mount
-       - mount required disks as specified in the .disk.hrd
+* in python create a library which uses SSH to manipulate disks & partitions
+* principles
+ * we put .disk.hrd on each partition once configured 
+```
+protected: 1 or 0
+type: root, data, tmp  
+filesystem: btrfs, ext4, ntfs, fat32
+mountpath: ...
+devicename: ...
+```
+ * this .disk.hrd file is used to determine if partition can be removed or full disk (when no protected partitions)
+
+### SAL API
+```python
+sshconnection = j.remote.cuisine.connect(...)
+mgr = j.ssh.disklayout.get(sshconnection)
+```
+#### Manager API
+##### getDisks()
+```python
+disks = mgr.getDisks()
+"""Get list of all available disks on machine"""
+```
+
+#### Disk API
+Each disk holds the following information:
+- disk.partitions, list of partitions on that disk
+- disk.name, device name (ex: /dev/sda)
+- disk.size, disk size in bytes
+
+##### disk.erase
+```python
+disk.erase(force=False)
+"""
+Clean up disk by deleting all non protected partitions
+if force=True, delete ALL partitions included protected
+
+:force: delete protected partitions, default=False
+"""
+```
+##### disk.format
+```python
+disk.format(size, hrd)
+"""
+Create new partition and format it as configured in hrd file
+
+:size: in bytes
+:hrd: the disk hrd info
+
+:return: new partition instance
+Note:
+hrd file must contain the following
+
+filesystem                     = '<fs-type>'
+mountpath                      = '<mount-path>'
+protected                      = 0 or 1
+type                           = data or root or tmp
+"""
+```
+
+#### Partition API
+Each disk has a list of attached partitions. The only way to create a new partition is to call `disk.format()` as explained above.
+Each partition holds the following attributes
+
+- partition.name, holds the device name (ex: /dev/sda1)
+- partition.size, partition size in bytes
+- partition.fstype, partition filesystem 
+- partition.uuid, filesystem UUID
+- partition.mountpoint, where the partition is mounted
+- partition.hrd, the HRD instance used when creating the partition or None 
+
+> partition.hrd can be `None`, in that case partition is considered `unmanaged` Which means partition is NOT created by the SAL. This type of partitions is considered 'protected' by default
+
+> Partition attributes reflects the **real** state of the partition. For example, `mountpoint` will be set IF the partition is actually mounted, and is not related to the `mountpath` defined in the hrd file.
+
+##### partition.delete
+```python
+partition.delete(force=False)
+"""
+Delete the partition
+
+:force: Force delete protected partitions, default False
+"""
+```
+
+##### partition.format
+```python
+partition.format()
+"""
+Reformat the partition according to HRD
+"""
+```
+
+##### partition.mount
+```python
+parition.mount()
+Mount partition to `mountpath` defined in HRD
+```
+
+##### partition.setAutoMount
+```python
+partition.setAutoMount(options='defaults', _dump=0, _pass=0)
+"""
+Configure partition auto mount `fstab` on `mountpath` defined in HRD
+"""
+```
+
+##### partition.unsetAutoMount
+```python
+partition.unsetAutoMount()
+"""
+remote partition from fstab
+"""
+```
 
 ## DNS SAL (openwrt)
 - configure dnsmasq, all over ssh
