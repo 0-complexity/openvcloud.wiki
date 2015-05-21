@@ -21,4 +21,6 @@ hyperconverged02:
 parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mklabel gpt
 parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mkpart ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 2MB 50%
 parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mkpart ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 50% 100%
+mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part1 -L ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21
+mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part2 -L ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21
 ```
