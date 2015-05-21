@@ -22,3 +22,11 @@
 ```
 
 NOTE: creating the fs will take much longer, so you might run into timeouts...
+
+### HARDWARE
+
+```
+$ lspci | grep SATA
+00:11.4 SATA controller: Intel Corporation Wellsburg sSATA Controller [AHCI mode] (rev 05)
+00:1f.2 SATA controller: Intel Corporation Wellsburg 6-Port SATA Controller [AHCI mode] (rev 05)
+```
