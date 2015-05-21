@@ -19,4 +19,6 @@ Command history:
 hyperconverged02:
 ```
 parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mklabel gpt
+parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mkpart ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 2MB 50%
+parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mkpart ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 50% 100%
 ```
