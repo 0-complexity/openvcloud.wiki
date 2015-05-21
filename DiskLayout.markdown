@@ -27,4 +27,6 @@ mkdir /mnt/cache1
 mkdir /var/tmp
 echo /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part1  /mnt/cache1  ext4  defaults 0 0 >>/etc/fstab
 echo /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part2  /var/tmp  ext4  defaults 0 0 >>/etc/fstab
+mount /mnt/cache1
+mount /var/tmp
 ```
