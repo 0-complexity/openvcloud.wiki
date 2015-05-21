@@ -1,3 +1,4 @@
 - [Specs](https://git.aydo.com/0-complexity/openvcloud/wikis/specs)
 - [openvcloud deployment](https://git.aydo.com/0-complexity/openvcloud/wikis/openvcloud-deployment)
 - [ays deployment](https://git.aydo.com/0-complexity/openvcloud/wikis/ays_deployment)
+- [Compute Node Disk Layout](https://git.aydo.com/0-complexity/openvcloud/wikis/DiskLayout)
