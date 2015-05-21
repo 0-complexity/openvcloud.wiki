@@ -23,4 +23,8 @@ parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mkpart at
 parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mkpart ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 50% 100%
 mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part1 -L ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21
 mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part2 -L ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21
+mkdir /mnt/cache1
+mkdir /var/tmp
+echo /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part1  /mnt/cache1  ext4  defaults 0 0 >>/etc/fstab
+echo /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21-part2  /var/tmp  ext4  defaults 0 0 >>/etc/fstab
 ```
