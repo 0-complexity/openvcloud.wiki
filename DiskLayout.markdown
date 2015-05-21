@@ -35,9 +35,9 @@ mount /var/tmp
 hyperconverged03:
 ```
 DISK=ata-Micron_M500DC_MTFDDAK800MBB_14490DFF60A6
-parted /dev/disk/by-id/$DISK -s mklabel gpt
-parted /dev/disk/by-id/$DISK -s mkpart $DISK 2MB 50%
-parted /dev/disk/by-id/$DISK -s mkpart $DISK 50% 100%
+parted -a optimal /dev/disk/by-id/$DISK -s mklabel gpt
+parted -a optimal /dev/disk/by-id/$DISK -s mkpart $DISK 2MB 50%
+parted -a optimal /dev/disk/by-id/$DISK -s mkpart $DISK 50% 100%
 mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/$DISK-part1 -L $DISK
 mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/$DISK-part2 -L $DISK
 mkdir /mnt/cache1
