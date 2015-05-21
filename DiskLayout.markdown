@@ -41,7 +41,6 @@ parted -a optimal /dev/disk/by-id/$DISK -s mkpart $DISK 50% 100%
 mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/$DISK-part1 -L $DISK
 mkfs.ext4 -q -E lazy_itable_init=0,lazy_journal_init=0 -O sparse_super /dev/disk/by-id/$DISK-part2 -L $DISK
 mkdir /mnt/cache1
-mkdir /var/tmp
 echo /dev/disk/by-id/$DISK-part1  /mnt/cache1  ext4  defaults 0 0 >>/etc/fstab
 echo /dev/disk/by-id/$DISK-part2  /var/tmp  ext4  defaults 0 0 >>/etc/fstab
 mount /mnt/cache1
