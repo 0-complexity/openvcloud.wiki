@@ -13,3 +13,10 @@
 |HGST 4 | 3T | | ovs asd |
 |HGST 5 | 3T | | ovs asd |
 |HGST 6 | 3T | | ovs asd |
+
+Command history:
+
+hyperconverged02:
+```
+parted /dev/disk/by-id/ata-Micron_M500DC_MTFDDAK800MBB_14490DFF7B21 -s mklabel gpt
+```
