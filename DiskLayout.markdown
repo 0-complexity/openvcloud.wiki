@@ -3,7 +3,7 @@
 |------|------|------------|-------------|
 |INTEL SSD 1 part1 | 500M | | uefi boot |
 |INTEL SSD 1 part2 | 120G | BTRFS | / |
-|INTEL SSD 1 part3 | 120G | ext4  | readcache |
+|INTEL SSD 1 part3 | 119.5G | ext4  | readcache |
 |INTEL SSD 2 | 240G | ext4 | readcache |
 |MICRON SSD part1 | 400G | ext4 | /mnt/cache1 (writecache) |
 |MICRON SSD part2 | 400G | ext4 | /var/tmp (scrubbing) |
