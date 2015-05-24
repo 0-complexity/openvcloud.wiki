@@ -138,23 +138,32 @@ remote partition from fstab
 - configure dnsmasq, all over ssh
 - limited support now e.g. A records
 - work with factory class
-    - j.ssh.uci_dns.get(sshconnection) 
-- methods on SAL
-    - erase
-    - addArecord(...
-    - deleteArecord(...
+    - wrt = j.ssh.openwrt.get(sshconnection)
+    - wrt.dns.<method>()
+- methods on dns SAL
+    - records, dict with all A records in form {name: [ip, ...], ...}
+    - erase(), removes all A records
+    - addArecord(name, ip) add a new A record to DNS
+    - removeArecord(name, ip=None) removes A record for name and IP. if ip is None, removes all A records for that name
+    - commit(), apply changes and restart dnsmasq
 
 ## DHCP SAL (openwrt)
 - configure dhcp server, all over ssh
 - limited support now e.g. boot to pxe
 - work with factory class
-    - j.ssh.uci_dhcp.get(sshconnection) 
+    - wrt = j.ssh.openwrt.get(sshconnection) 
+    - wrt.dhcp.<method>
 - methods on SAL
-    - erase
-    - add(...
-    - delete(...
-    - boot(...
-    - reload
+    - hosts, list of all static hosts.
+    - erase(), removes all static hosts
+    - addHost(name, mac, ip), add static host with name, mac and IP
+    - removeHost(name), removes static host with name
+    - pxe, configuration for pxe boot
+    - pxe.filename,
+    - pxe.serveraddress,
+    - pxe.servername
+    - pxe.options
+    - commit(), apply changes and restart dnsmasq
 
 ## NGINX SAL
 - configure nginx server, all over ssh
@@ -172,12 +181,10 @@ remote partition from fstab
 - configure chosen ftp server, all over ssh
 - limited support now e.g. just expose directory
 - work with factory class
-    - j.ssh.uci_ftp.get(sshconnection) 
-- methods on SAL
-    - erase
-    - add(...
-    - delete(...
-    - reload
+    - wrt = j.ssh.openwrt.get(sshconnection) 
+    - wrt.ftp.<method>
+> ftp configures PureFTP server, by default it uses unix authentication to serve users. So to access you need a user account on the openwrt device.
+    - commit(), apply all ftp settings
 
 ## NFS server SAL (for openwrt)
 - configure nfs server, all over ssh
@@ -219,20 +226,27 @@ remote partition from fstab
 
 ## ucinet SAL = uci enabled config mgmt for network
 - configure uci based network configuration of openwrt, all over ssh    - work with factory class
-    - j.ssh.uci_net.get(sshconnection) 
+    - wrt = j.ssh.openwrt.get(sshconnection)
+    - wrt.network.<method>
 - methods on SAL
-    - nicList(
-        - return nic's found with mac address 
-    - ipGet(device)
-        - return mac address info
-        - return ip address info   
-    - ipSet(device,ipaddr,mask,gw)
-    - nsGet()
-        - get info relevant to nameserver
-    - nsSet(...)  
-    - reset(device,ipaddr,mask,gw,nameserver)
-        - remove all ip addr configuration appart from the one mentioned in args to this method
+    - nics, list of all available nics in the form [(dev, mac), ...]
+    - interfaces, list of all configured virtual interfaces (as defined in open wrt UCI network)
+    - addInterface(name), add new interface section
+    - removeInterface(interface), remove interface section
+    - find(nic), find all interfaces bind to the given nic name (basically finds sections with ifname==nic
+    - commit(), apply changes and restart networking
 
+### As an example to configure a static IP on eth0.
+```python
+wrt = j.ssh.openwrt.get(con)
+inf = wrt.network.addInterface('any name goes here')
+inf.ifname = 'eth0'
+inf.proto = 'static'
+inf.ipaddr = '1.2.3.4'
+inf.netmask = '255.255.255.0'
+
+wrt.network.commit()
+```
 ## ubuntunet SAL = basic config mgmt for network for ubuntu
 - like ucinet sal but now for ubuntu
 
