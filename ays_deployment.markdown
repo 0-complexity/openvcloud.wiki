@@ -210,7 +210,7 @@ remote partition from fstab
     - closeAll(exceptions=[22])
     
 ## ucifw SAL = uci is config mgmt for openwrt
-- configure ufw firewall, all over ssh  - work with factory class
+- configure firewall, all over ssh  - work with factory class
     - j.ssh.uci_fw.get(sshconnection) 
 - methods on SAL
     - portopen
