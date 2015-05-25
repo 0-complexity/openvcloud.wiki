@@ -21,18 +21,12 @@ Steps :
 
 ## 2. Box Node
 ### Bootstrap
-Bootstrapping of a box node is done by downloading a bash script from management environment.
-The script will then
-- pull ssh key
-- initiate autossh connection to management environment. Make sure the connection restart in case of failure
-- to secure this procedure, management environment provide web service for box node bootstrap.  
-when user want to had a node, webservice generate an url to the bootstrap script and a token.
-the user download this script from the Box node, the web service check validity of token and allow download or not. (same flow as safekeeper cc Rob)
+![bootstrap](http://www.plantuml.com/plantuml/img/VP5DQWCn34RtFeMOhbFeDeiIcbLB0w7G0tWSaJ5eP4UIsno_Cuw7912wC_XzJtyRDIzMHdBEeX72TlyDd0u8GT1RJ0oU3z2dP6hYS-IZwzCPkYr5P0DAeL8TF7t6us1lLD3vO4aWv595NYUwMJk7rNQ-I7R91XGTOdxfMchqQYWrjBiyxtE-ME8ozYXkAR1wNL9h-C9JGJLW_9qRk1_5DUmsKF-myZFxh3g0elp4W3VuKceDWbQ4hmi13HApFMockMUb5MQaXyPtdcv011zbp1eyuRzKwqtTPjh8TBS_)
 
-#### Installation
-The bootstrap script is composed of two parts : 
-1. creation of a ssh connection to the management environment using autossh.
-2. Installation of Jumpscale on the node.
+when user want to had a node it make POST request on the service and send the required information (login, passwd, public key).
+The management environment then create a new node.ssh service, choose a port on which the reverse ssh connection will connect to and generate the bash script for the new cpu node.
+
+The script will then initiate autossh connection to management environment. Make sure the connection restart in case of failure
 
 Once the connection to the management environment is done, the installation of the node is done remotely. To do so, we use @ys and its capability to manage remote node using [node.ssh service](https://github.com/Jumpscale/ays_jumpscale7/tree/master/_ays/node.ssh)
 The service to install a new node is called [cb_cpunode_aio](https://git.aydo.com/0-complexity/openvcloud_ays/tree/master/cb_cpunode_aio) (cloudbroker cpu node all in one)
