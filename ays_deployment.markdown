@@ -212,16 +212,31 @@ remote partition from fstab
 - configure ufw firewall, all over ssh  - work with factory class
     - j.ssh.ufw.get(sshconnection) 
 - methods on SAL
-    - portopen
-    - portclose
-    - closeAll(exceptions=[22])
+    - enabled, ufw status
+    - rules, all configured rules
+    - portOpen(port), short cut to open a port
+    - portClose(port), short cut to close a port
+    - addRule(action, source, destination), add a ufw rule
+    - removeRule(rule), remove a ufw rule
+    - reset(), drop all rules
+    - commit(), apply changes to ufw
     
+```python
+ufw = j.ssh.ufw.get(connection)
+
+ufw.enabled = False
+ufw.reset()
+ufw.addRule(ufw.ACTION_ALLOW_IN, 'any', '22/tcp')
+ufw.enabled = True
+
+ufw.commit()
+```
 ## ucifw SAL = uci is config mgmt for openwrt
 - configure firewall, all over ssh  - work with factory class
-    - j.ssh.uci_fw.get(sshconnection) 
+    - wrt = j.ssh.openwrt.get(sshconnection) 
 - methods on SAL
-    - portopen
-    - portclose
+    - portOpen()
+    - portClose()
     - closeAll(exceptions=[22])
 
 ## ucinet SAL = uci enabled config mgmt for network
