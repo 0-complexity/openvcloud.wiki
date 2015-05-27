@@ -30,5 +30,5 @@ The management environment then create a new node.ssh service, choose a port on 
 The script will then initiate autossh connection to management environment. Make sure the connection restart in case of failure
 
 Once the connection to the management environment is done, the installation of the node is done remotely. To do so, we use @ys and its capability to manage remote node using [node.ssh service](https://github.com/Jumpscale/ays_jumpscale7/tree/master/_ays/node.ssh)
-The service to install a new node is called [cb_cpunode_aio](https://git.aydo.com/0-complexity/openvcloud_ays/tree/master/cb_cpunode_aio) (cloudbroker cpu node all in one)
+The service to install a new node is called [cb_cpunode_aio](https://git.aydo.com/0-complexity/openvcloud_ays/tree/master/cb_cpunode_aio) (cloudbroker cpu node all in one).  
 For the time being, only the node.ssh service is installed, not the cb_cpunode_aio cause we still have issue installing this service remotely with @ys.
