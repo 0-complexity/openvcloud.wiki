@@ -56,3 +56,22 @@ and set BOOT device (the first ssd )
 
 
 ----
+
+## CONFIG boot Parameters in GRUB
+
+edit /etc/default/grub
+
+to have line 
+
+```
+GRUB_CMDLINE_LINUX_DEFAULT="pci=realloc intremap=no_x2apic_optout"
+
+```
+
+and issue 
+```
+update-grub
+```
+
+Reboot
+
