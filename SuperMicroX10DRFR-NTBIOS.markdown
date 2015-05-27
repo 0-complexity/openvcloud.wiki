@@ -26,4 +26,33 @@ Enable 'Above 4G Decoding'
 
 =======
 
-## 
+## Configure LSI Raid Controller
+
+----
+  * Disable Spin downs
+
+![IMG_20150527_132840](https://git.aydo.com/0-complexity/openvcloud/uploads/c8b021aa95486e01645d48c07f830dbc/IMG_20150527_132840.jpg)
+
+  * Enable JBOD 
+
+![IMG_20150527_132930](https://git.aydo.com/0-complexity/openvcloud/uploads/38093478e4359ce07d3e7d348d6f8e56/IMG_20150527_132930.jpg)
+
+  * For all disks in 
+
+![IMG_20150527_133053](https://git.aydo.com/0-complexity/openvcloud/uploads/d8441044337e984c6c3d493effeb506f/IMG_20150527_133053.jpg)
+
+set mode to JBOD 
+
+![IMG_20150527_133001](https://git.aydo.com/0-complexity/openvcloud/uploads/bc74427347f290095a2fa164080ae6b9/IMG_20150527_133001.jpg)
+
+### to have resulting screen 
+
+![IMG_20150527_133152](https://git.aydo.com/0-complexity/openvcloud/uploads/1fa5ef16f4f2fe51a218d79d37d08b74/IMG_20150527_133152.jpg)
+
+and set BOOT device (the first ssd )
+
+
+![IMG_20150527_133112](https://git.aydo.com/0-complexity/openvcloud/uploads/90f2a3b1a165461c8e6da5266e4f5598/IMG_20150527_133112.jpg)
+
+
+----
