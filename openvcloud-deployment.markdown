@@ -1,4 +1,4 @@
-# OpenVCloud deployement procedure
+# OpenVCloud deployment procedure
 
 Steps :
 1. Management environment installation
