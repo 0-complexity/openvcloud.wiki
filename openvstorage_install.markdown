@@ -1,6 +1,8 @@
 ## OpenVStorage doc
 http://doc.openvstorage.com/doc_openvstorage/KVM%20Installation#install-the-open-vstorage-software-on-all-storage-
 
+Use the HyperConverged packages option (openvstorage-hc)
+
 ## Enable root login
 On cpu node, enable root login in ```/etc/ssh/sshd_config```
 ````
@@ -22,4 +24,3 @@ Make sure to set /mnt/cache2 as `type : readcache` even though it does not show 
 ```
 /mnt/cache1
 ```
-
