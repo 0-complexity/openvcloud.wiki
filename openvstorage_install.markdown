@@ -32,4 +32,4 @@ Don't add extra nodes concurrently. The ovs setup can not handle that.
 
 ## Notes
 Don't create a storage backend before adding all nodes. The backend arakoon configs will not be properly copied if you do.   
-Don't add two nodes to a cluster at ones, this will crash the machines
+Don't add two nodes to a cluster at once, this will crash the machines
