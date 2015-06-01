@@ -15,6 +15,7 @@ PermitRootLogin yes
 /var/tmp             :  device : DIR_ONLY 
 ```
 
+Make sure to set /mnt/cache2 as `type : readcache` even though it does not show in the overview
 
 ## Select arakoon database mountpoint.
 
