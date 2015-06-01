@@ -3,6 +3,8 @@ http://doc.openvstorage.com/doc_openvstorage/KVM%20Installation#install-the-open
 
 Use the HyperConverged packages option (openvstorage-hc)
 
+Don't create a storage backend before adding the other nodes. The backend arakoon configs will not be properly copied if you do.
+
 ## Enable root login
 On cpu node, enable root login in ```/etc/ssh/sshd_config```
 ````
