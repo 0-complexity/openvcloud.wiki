@@ -24,3 +24,6 @@ Make sure to set /mnt/cache2 as `type : readcache` even though it does not show 
 ```
 /mnt/cache1
 ```
+
+## Adding extra nodes
+Don't add extra nodes concurrently. The ovs setup can not handle that.
