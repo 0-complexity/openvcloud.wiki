@@ -10,6 +10,7 @@ master : MS1 cloudspace ovcdemo2.
 - netlog2 : 
   - ip : 192.168.24.102
   - ipmi : 192.168.112 - ADMIN/ADMIN
+
 ### switch 
 192.168.24.2 - password
 
@@ -22,13 +23,14 @@ master : None
   - ipmi :192.168.24.121 - ADMIN/ADMIN
 - node2 : 
   - ip : 
-  - ipmi : 192.168.122 - ADMIN/ADMIN
+  - ipmi : 192.168.24.122 - ADMIN/ADMIN
 - node3 : 
   - ip : 
-  - ipmi : 192.168.123 - ADMIN/ADMIN
+  - ipmi : 192.168.24.123 - ADMIN/ADMIN
 - node4 : 
   - ip : 
-  - ipmi : 192.168.124 - ADMIN/ADMIN
+  - ipmi : 192.168.24.124 - ADMIN/ADMIN
+
 ### switch 
 192.168.24.3 - password
 
@@ -41,12 +43,13 @@ master : None
   - ipmi :192.168.24.131 - ADMIN/ADMIN
 - node2 : 
   - ip : 
-  - ipmi : 192.168.132 - ADMIN/ADMIN
+  - ipmi : 192.168.24.132 - ADMIN/ADMIN
 - node3 : 
   - ip : 
-  - ipmi : 192.168.133 - ADMIN/ADMIN
+  - ipmi : 192.168.24.133 - ADMIN/ADMIN
 - node4 : 
   - ip : 
-  - ipmi : 192.168.134 - ADMIN/ADMIN
+  - ipmi : 192.168.24.134 - ADMIN/ADMIN
+
 ### switch 
 192.168.24.4 - password
