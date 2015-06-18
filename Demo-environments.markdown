@@ -1,11 +1,52 @@
 
 # Demo 2
-2 nodes located in dubai office
-master on MS1, cloudspace ovcdemo2.
-## NETLOG - 2 nodes
+2 nodes located in dubai office  
+master : MS1 cloudspace ovcdemo2.  
+## NETLOG 
+### 2 nodes
 - netlog1 :
   - ip : 192.168.24.101
   - ipmi :192.168.24.111 - ADMIN/ADMIN
 - netlog2 : 
   - ip : 192.168.24.102
   - ipmi : 192.168.112 - ADMIN/ADMIN
+### switch 
+192.168.24.2 - password
+
+# Environment 3
+4 nodes located in dubai office  
+master : None  
+### 4 nodes
+- node1 :
+  - ip :
+  - ipmi :192.168.24.121 - ADMIN/ADMIN
+- node2 : 
+  - ip : 
+  - ipmi : 192.168.122 - ADMIN/ADMIN
+- node3 : 
+  - ip : 
+  - ipmi : 192.168.123 - ADMIN/ADMIN
+- node4 : 
+  - ip : 
+  - ipmi : 192.168.124 - ADMIN/ADMIN
+### switch 
+192.168.24.3 - password
+
+# Environment 4
+4 nodes located in dubai office  
+master : None  
+### 4 nodes
+- node1 :
+  - ip :
+  - ipmi :192.168.24.131 - ADMIN/ADMIN
+- node2 : 
+  - ip : 
+  - ipmi : 192.168.132 - ADMIN/ADMIN
+- node3 : 
+  - ip : 
+  - ipmi : 192.168.133 - ADMIN/ADMIN
+- node4 : 
+  - ip : 
+  - ipmi : 192.168.134 - ADMIN/ADMIN
+### switch 
+192.168.24.4 - password
