@@ -1,4 +1,8 @@
 
+<div style="background-color: #fcf2f2; border-color: #dFb5b4; border-left: 5px solid #dfb5b4; padding: 0.5em;">
+**Warning:** 2 node setups are not supported by ovs  
+<div/>
+
 # Demo 2
 2 nodes located in dubai office  
 master : MS1 cloudspace ovcdemo2.  
