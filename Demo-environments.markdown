@@ -1,5 +1,5 @@
 
-:exclamation:  **Problem:** 2 node setups are not supported by ovs  :exclamation: 
+:exclamation:  **Problem:** 2 node setups are not supported by ovs
 
 # Demo 2
 2 nodes located in dubai office  
