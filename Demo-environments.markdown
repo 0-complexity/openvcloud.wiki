@@ -5,6 +5,10 @@
 2 nodes located in dubai office  
 master : MS1 cloudspace ovcdemo2.  
 ## NETLOG 
+### Master  
+Account : operations  
+Cloudspace : ovcdemo2  
+cloudspace IP : 37.203.43.222  
 ### 2 nodes
 - netlog1 :
   - ip : 192.168.24.101 - gig/rooter
