@@ -2,21 +2,23 @@
 :exclamation:  **Problem:** 2 node setups are not supported by ovs
 
 # Demo 2
-2 nodes located in dubai office  
+3 nodes located in dubai office  
 master : MS1 cloudspace ovcdemo2.  
 ## NETLOG 
 ### Master  
 Account : operations  
 Cloudspace : ovcdemo2  
 cloudspace IP : 37.203.43.222  
-### 2 nodes
+### 3 nodes
 - netlog1 :
   - ip : 192.168.24.101 - gig/rooter
   - ipmi :192.168.24.111 - ADMIN/ADMIN
 - netlog2 : 
   - ip : 192.168.24.102 - gig/rooter
   - ipmi : 192.168.112 - ADMIN/ADMIN
-
+- netlog3 :
+  - ip : 192.168.24.103 - gig/rooter
+  - ipmi : 192.168.113 - ADMIN/ADMIN
 ### switch 
 192.168.24.2 - password
 
