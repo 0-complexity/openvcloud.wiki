@@ -18,7 +18,8 @@ cloudspace IP : 37.203.43.222
   - ipmi : 192.168.112 - ADMIN/ADMIN
 - netlog3 :
   - ip : 192.168.24.103 - gig/rooter
-  - ipmi : 192.168.113 - ADMIN/ADMIN
+  - ipmi : 192.168.113 - ADMIN/ADMIN  
+
 ### switch 
 192.168.24.2 - password
 
