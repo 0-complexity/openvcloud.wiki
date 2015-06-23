@@ -9,6 +9,7 @@ master : MS1 cloudspace ovcdemo2.
 Account : operations  
 Cloudspace : ovcdemo2  
 cloudspace IP : 37.203.43.222  
+Portal access : admin/XKamwv5rS
 ### 3 nodes
 - netlog1 :
   - ip : 192.168.24.101 - gig/rooter
