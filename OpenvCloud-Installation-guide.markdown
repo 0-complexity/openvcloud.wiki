@@ -107,5 +107,57 @@ wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.0.5-wily/linux-headers-4.0
 wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.0.5-wily/linux-image-4.0.5-040005-generic_4.0.5-040005.201506061639_amd64.deb
 dpkg -i linux*.deb
 ```
-#### OpenvStorage
+#### OpenvStorage (OVS)
+
+Install openvStorage on all nodes using the @ys package
+```
+ays install -n openvstorage
+sandbox:/opt/jumpscale7
+OVS: Target node ip: 192.168.1.11
+OVS: Target node password: supersecret
+OVS: Cluster name [kvm131]: cluster1
+OVS: Master Host Ip (leave empty for master installation)
+: 
+OVS: Master Host Password (leave empty for master installation)
+: 
+OVS Oauth: token uri: https://demo2.demo.greenitglobe.com/login/oauth/access_token
+OVS Oauth: authorize uri: https://demo2.demo.greenitglobe.com/login/oauth/authorize
+OVS Oauth: client ID [ovs]: ovs
+OVS Oauth: client secret: supersecret
+OVS Oauth: scope [ovs_admin]: ovs_admin
+```
+For the first node, make sure to leave the ```Master Host IP``` empty so @ys know it has to install the first node as Master of the OVS cluster.   
+For the other nodes make sure to fill ```Master Host IP```.
+
+One OVS is installed on all the nodes, you have to create a storage backend and a Vpoll.   
+To do so, follow the documentation on OVS web site : http://doc.openvstorage.com/doc_openvstorage/KVM%20Installation#create-an-open-vstorage-backend  
+
+After creating the vPool, make sure that all the nodes are indeed part of this pool. In the ovs GUI, click on vPools, then select the vPool you just created. In the bottom of the page you will have a tab called 'Management action' click on it, select all the nodes and then click finish.   
+![ovs](https://git.aydo.com/0-complexity/openvcloud/uploads/eb70867cd07d2ca95930fe4a3b0f3f27/ovs.png)
+
+Double check the status of the storage routers, make sure everything is green, if it's, you should be done with the installation of OVS.
+
 #### CPU Node
+**!! You should have OVS installed on the node before installing this service !!**  
+All the component for the cpunode is package into a @ys service.  
+just install ```cb_cpunode_aio```
+
+```
+ays install -n cb_cpunode_aio
+sandbox:/opt/jumpscale7
+Please provide value for param.rootpasswd of type str
+: supersecret
+Master node address: 234.123.321.233 # give the public ip of the managememt cloudspace
+IP for gw_mgmt [10.199.0.2/22]: 10.199.0.2/22 # make  sure to give a different ip to every nodes
+Enter gateway and address for backplane1:
+(Enter answer over multiple lines, end by typing '.' (without the quotes) on an empty line)
+address:192.168.1.10/24  # ip and netmask of the node
+gateway:192.168.1.1 # public gateway 
+.
+Please provide value for netconfig.backplanes.backplane1.backplaneinterface of type str
+: eth0 
+Please provide value for netconfig.vxbackend.ipaddr of type str
+ [240.0.0.1/16]: 240.0.0.1/16
+```
+
+**Be carefull when installing this service**, doing a mistake in the gateway, address interface name of backplane1 can destroy the network of the machine and make it unreachable, so if you are installing it remotely be very carefull !
