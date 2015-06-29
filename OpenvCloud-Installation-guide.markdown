@@ -2,17 +2,17 @@
 
 - [architechture](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#architecture)
 - [installation](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#installation)
- - [Mangement Cloudspace](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#mangement-cloudspace)
-   - [Master](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#master)
-   - [Identity](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Identity)
-   - [DCPM](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#DCPM)
-   - [Proxy](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Proxy)
- - [CPU/Storage node](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#cpu-storage-node)
-  - [OS](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#OS)
-  - [Partitionning](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Partitionning)
-  - [Kernel Update](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Kernel-update)
-  - [OpenvStorage](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#OpenvStorage)
-  - [CPU Node](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#cpu-node)
+    - [Mangement Cloudspace](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#mangement-cloudspace)
+       - [Master](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#master)
+       - [Identity](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Identity)
+       - [DCPM](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#DCPM)
+       - [Proxy](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Proxy)
+    - [CPU/Storage node](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#cpu-storage-node)
+       - [OS](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#OS)
+       - [Partitionning](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Partitionning)
+       - [Kernel Update](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Kernel-update)
+       - [OpenvStorage](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#OpenvStorage)
+       - [CPU Node](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#cpu-node)
 
 ## Architecture 
 The current architecture of OpenvCloud is composed of
