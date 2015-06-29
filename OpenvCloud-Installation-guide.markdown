@@ -104,7 +104,9 @@ OpenvCloud has been tested with v4.0.5
 you can download it from http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.0.5-wily/
 ```
 wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.0.5-wily/linux-headers-4.0.5-040005-generic_4.0.5-040005.201506061639_amd64.deb
+wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.0.5-wily/linux-headers-4.0.5-040005_4.0.5-040005.201506061639_all.deb
 wget http://kernel.ubuntu.com/~kernel-ppa/mainline/v4.0.5-wily/linux-image-4.0.5-040005-generic_4.0.5-040005.201506061639_amd64.deb
+
 dpkg -i linux*.deb
 ```
 #### OpenvStorage (OVS)
