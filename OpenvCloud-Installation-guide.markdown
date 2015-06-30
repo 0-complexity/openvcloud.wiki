@@ -40,7 +40,7 @@ This chapter will guide you through all the steps to install a full OpenvCloud s
 #### Master
 Create a new VM and install Jumpscale7 on it.
 ```sh
-curl https://raw.githubusercontent.com/Jumpscale/jumpscale_core7/master/install/install_python_web.sh > /tmp/js7.sh && bash /tmp/js7.sh
+curl https://raw.githubusercontent.com/Jumpscale/jumpscale_core7/master/install/install.sh > /tmp/js7.sh && bash /tmp/js7.sh
 ```
 Add the openvcloud domain to @ys  
 edit `/opt/jumpscale7/hrd/system/atyourservice.hrd`
