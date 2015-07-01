@@ -159,7 +159,7 @@ gateway:192.168.1.1 # public gateway
 Please provide value for netconfig.backplanes.backplane1.backplaneinterface of type str
 : eth0 
 Please provide value for netconfig.vxbackend.ipaddr of type str
- [240.0.0.1/16]: 240.0.0.1/16
+ [240.0.0.1/16]: 10.240.0.1/16 # use the range 10.240.0.0/16
 ```
 
 **Be carefull when installing this service**, doing a mistake in the gateway, address interface name of backplane1 can destroy the network of the machine and make it unreachable, so if you are installing it remotely be very carefull !
