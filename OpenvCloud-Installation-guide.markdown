@@ -67,6 +67,13 @@ Please provide value for mothership1.cloudbroker.defense_proxy of type str
 : http://192.168.57.7/ # ip of the vm in the cloudspace
 Please provide value for cloudbroker.portalurl of type str
 : http://192.168.57.7:82 # ip of the vm in the cloudspace
+
+
+url DCPM is hosted on [https://dcpmcustomer.demo.greenitglobe.com]: https://dcpmx.demo.greenitglobe.com #replace 'x' with the number of demoenv
+url OpenvStorage is hosted on [https://ovsx.demo.greenitglobe.com]: https://ovs1.demo.greenitglobe.com #replace 'x' with the number of demoenv
+url the gridportal is hosted on
+ [https://customer.demo.greenitglobe.com]: https://demox.demo.greenitglobe.com #replace 'x' with the number of demoenv
+
 ```
 Let @ys install everything and you should be done with the master.
 #### Identity
