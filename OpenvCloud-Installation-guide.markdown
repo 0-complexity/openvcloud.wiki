@@ -8,6 +8,7 @@
        - [DCPM](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#DCPM)
        - [Proxy](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Proxy)
     - [CPU/Storage node](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#cpu-storage-node)
+       - [BIOS](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#BIOS)
        - [OS](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#OS)
        - [Partitionning](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Partitionning)
        - [Kernel Update](https://git.aydo.com/0-complexity/openvcloud/wikis/OpenvCloud-Installation-guide#Kernel-update)
@@ -83,6 +84,10 @@ TODO
 #### Proxy
 TODO
 ### CPU/Storage nodes
+
+#### Bios
+first you need to make sure the bios and raid controller is properly configure.  
+see this guide : https://git.aydo.com/0-complexity/openvcloud/wikis/SuperMicroX10DRFR-NTBIOS
 #### OS
 Currently we only support ubuntu14.02.
 #### Partitionning
