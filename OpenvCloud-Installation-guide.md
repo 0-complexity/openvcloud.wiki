@@ -25,7 +25,7 @@ Here is the different VM required:
 - Master : Contains all the mountaintop/jumpscale components, see [cb_master_aio](https://git.aydo.com/0-complexity/openvcloud_ays/tree/master/cb_master_aio)
 - Identity : Contains the oauth server used for single sign-in.
 - DCPM : Contains DCPM and communicates with the ractivity PDU
-- Proxy : Contains an nginx that proxy all the different component and do the SSL offloading.
+- Proxy : Contains an nginx that proxy all the different component and does the SSL offloading.
 
 ### CPU/Storage Nodes
 We use the [super micro F628R3-RC1BPT](http://www.supermicro.com/products/system/4U/F628/SYS-F628R3-RC1BPT_.cfm) as cpu and storage node.  
@@ -77,12 +77,24 @@ url the gridportal is hosted on
 
 ```
 Let @ys install everything and you should be done with the master.
-#### Identity
-TODO
 #### DCPM
 TODO
 #### Proxy
-TODO
+Create a new VM and install Jumpscale7 on it.
+```sh
+curl https://raw.githubusercontent.com/Jumpscale/jumpscale_core7/master/install/install.sh > /tmp/js7.sh && bash /tmp/js7.sh
+```
+Add the openvcloud domain to @ys  
+edit `/opt/jumpscale7/hrd/system/atyourservice.hrd`
+```
+metadata.jumpscale             =
+    url:'https://github.com/Jumpscale/ays_jumpscale7',
+# add this domain
+metadata.mothership1           =
+    url:'https://git.aydo.com/0-complexity/openvcloud_ays',
+```
+
+finally install the openvcloud_ssloffloader service
 ### CPU/Storage nodes
 
 #### Bios
