@@ -49,7 +49,7 @@ edit `/opt/jumpscale7/hrd/system/atyourservice.hrd`
 metadata.jumpscale             =
     url:'https://github.com/Jumpscale/ays_jumpscale7',
 # add this domain
-metadata.mothership1           =
+metadata.openvcloud           =
     url:'https://git.aydo.com/0-complexity/openvcloud_ays',
 ```
 finally install the cb_master_aio service
@@ -90,7 +90,7 @@ edit `/opt/jumpscale7/hrd/system/atyourservice.hrd`
 metadata.jumpscale             =
     url:'https://github.com/Jumpscale/ays_jumpscale7',
 # add this domain
-metadata.mothership1           =
+metadata.openvcloud           =
     url:'https://git.aydo.com/0-complexity/openvcloud_ays',
 ```
 
