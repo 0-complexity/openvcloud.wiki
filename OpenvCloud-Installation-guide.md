@@ -77,8 +77,42 @@ url the gridportal is hosted on
 
 ```
 Let @ys install everything and you should be done with the master.
+
 #### DCPM
-TODO
+##### Installation
+Create a new VM and install Jumpscale7 on it.
+```sh
+curl https://raw.githubusercontent.com/Jumpscale/jumpscale_core7/master/install/install.sh > /tmp/js7.sh && bash /tmp/js7.sh
+```
+
+Write git credentials to a file so the installer doesn't ask it every time.
+```sh
+cat <<EOT > /opt/jumpscale7/hrd/system/whoami.hrd
+git.login                      = rtreadonly
+git.passwd                     = r4ckt!v1ty
+EOT
+```
+
+Install the @ys package for DCPM
+```sh
+ays -n dcpm install
+```
+
+Install reportlab
+```sh
+apt-get install python-reportlab
+```
+
+Execute the DCPM qpackage installer
+```sh
+/opt/qbase5/qshell -c "p.application.install('dcpm')"
+```
+
+Set the owner of the log-directory to make sure logfiles can be created as needed
+```sh
+chown -R syslog:adm /opt/qbase5/var/log/dcpm/
+```
+
 #### Proxy
 Create a new VM and install Jumpscale7 on it.
 ```sh
