@@ -79,7 +79,6 @@ url the gridportal is hosted on
 Let @ys install everything and you should be done with the master.
 
 #### DCPM
-##### Installation
 Create a new VM and install Jumpscale7 on it.
 ```sh
 curl https://raw.githubusercontent.com/Jumpscale/jumpscale_core7/master/install/install.sh > /tmp/js7.sh && bash /tmp/js7.sh
