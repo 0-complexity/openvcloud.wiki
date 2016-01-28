@@ -210,3 +210,22 @@ IP for gw_mgmt [10.199.0.2/22]:
 Please provide value for vnc.url of type str
  [novncenv.demo.greenitglobe.com]: http://192.168.57.22:8091
 ```
+
+
+Configure the vpool on OVS in their portal.
+
+Install the images
+
+```
+ays install -n image_openwrt -tt node.ssh -tn node2
+```
+
+Install postfix so accounts send mail
+
+```
+apt-get  install postfix
+```
+
+Login to your portal with admin / rooter
+
+have fun
