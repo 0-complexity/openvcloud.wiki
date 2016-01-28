@@ -69,6 +69,18 @@ metadata.openvcloud             =
     url:'https://git.aydo.com/0-complexity/openvcloud_ays',
 ```
 
+If you like using your ssh key change
+`/opt/jumpscale7/hrd/system/whoami.hrd` to
+
+```
+email                          =
+
+fullname                       =
+
+git.login                      = ssh
+git.passwd                     = ssh
+```
+
 ## Install cb_master_aio
 
 ```
@@ -118,7 +130,7 @@ run it with the ip of the cpu node
 This script will create loopback devices required for OVS to be configured. You need to run this each time you restart your LXC or physical machine.
 
 ```
-bash cratedevs 192.168.57.12
+bash createdevs 192.168.57.12
 ```
 
 On the master node
@@ -127,5 +139,52 @@ On the master node
 mkdir -p /root/remote/{services,servicetemplates}
 cd /root/remote
 ays install -n sshkey
+SSHKEY: private ssh key, leave empty if you want to generate one.:
+(Enter answer over multiple lines, end by typing '.' (without the quotes) on an empty line)
+.
+Generating public/private dsa key pair.
+Your identification has been saved in /tmp/id_dsa.
+Your public key has been saved in /tmp/id_dsa.pub.
+The key fingerprint is:
+d4:82:dc:c6:42:d7:18:7b:e7:ea:9f:db:49:ab:dd:30 root@ovc2
+The key's randomart image is:
 ```
 
+Install JumpScale on the 2nd node using remote ays
+
+```
+ays install -n node.ssh -i node2
+Machine  IP: 192.168.57.22
+SSH port [22]:
+login: root
+password: rooter
+instance name of the sshkey to use for connection to the node
+: main
+install jumpscale ?
+ (y/n):y
+shell to use during ssh session
+ [/bin/bash -l -c]:
+...
+```
+
+Now lets install openvstorage on this node
+
+```
+
+root@ovc2:~/remote# ays install -n openvstorage -tt node.ssh -tn node2
+OVS: Target node ip: 192.168.57.12
+OVS: Target node password: rooter
+OVS: Cluster name [kvm131]:
+OVS: Master Host Ip (leave empty for master installation)
+:
+OVS: Master Host Password (leave empty for master installation)
+:
+OVS: oauth id (leave empty to disable oauth)
+:
+OVS: oauth secret (leave empty to disable oauth)
+:
+OVS: oauth cpmplete authorize uri (leave empty to disable oauth)
+:
+OVS: oauth cpmplete token uri (leave empty to disable oauth)
+:
+```
