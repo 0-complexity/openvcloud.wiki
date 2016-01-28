@@ -10,7 +10,7 @@
 ```
 sudo modprobe kvm
 sudo modprobe openvswitch
-sudo modprober tun
+sudo modprobe tun
 ```
 
 ## Creating the containers
@@ -34,7 +34,7 @@ lxc.arch = amd64
 lxc.network.type = veth
 lxc.network.flags = up
 lxc.network.hwaddr = 00:16:3e:b5:eb:30
-lxc.network.link = brlxc0 # replace with your brdige
+lxc.network.link = lxcbr0 # replace with your brdige
 #loop + loop partitions
 lxc.cgroup.devices.allow = b 7:* rwm
 lxc.cgroup.devices.allow = b 259:* rwm
@@ -45,9 +45,10 @@ lxc.mount = /var/lib/lxc/node1/fstab
 
 ## Starting the containers
 
+```
 lxc-clone -s plaintrusty ovc
 lxc-clone -s plaintrusty node1
-
+```
 
 ## Install JumpScale
 
@@ -208,7 +209,8 @@ Master node address: 192.168.57.22
 grid id: 321
 IP for gw_mgmt [10.199.0.2/22]:
 Please provide value for vnc.url of type str
- [novncenv.demo.greenitglobe.com]: http://192.168.57.22:8091
+ [novncenv.demo.greenitglobe.com]: 
+http://192.168.57.12:8091
 ```
 
 
