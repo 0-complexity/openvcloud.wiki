@@ -119,7 +119,7 @@ MAILCLIENT: SMTP Server password
 MAILCLIENT: SMTP Server sender(can be empty.)
 :
 grid id: 321
-
+```
 
 Now we have a running master with host mongodb osis agentcontroller and portals
 
@@ -187,4 +187,26 @@ OVS: oauth cpmplete authorize uri (leave empty to disable oauth)
 :
 OVS: oauth cpmplete token uri (leave empty to disable oauth)
 :
+```
+
+Now we configure it to be part of OVC
+
+```
+root@ovc2:~/remote# ays install -n cb_cpunode_aio_dev -tt node.ssh -tn node2
+Enter gateway and address for backplane1:
+(Enter answer over multiple lines, end by typing '.' (without the quotes) on an empty line)
+address:192.168.57.12/24
+gateway:192.168.57.254
+.
+Please provide value for netconfig.backplanes.backplane1.backplaneinterface of type str
+: eth0
+Please provide value for netconfig.vxbackend.ipaddr of type str
+ [10.240.0.1/16]:
+Please provide value for param.rootpasswd of type str
+: rooter
+Master node address: 192.168.57.22
+grid id: 321
+IP for gw_mgmt [10.199.0.2/22]:
+Please provide value for vnc.url of type str
+ [novncenv.demo.greenitglobe.com]: http://192.168.57.22:8091
 ```
