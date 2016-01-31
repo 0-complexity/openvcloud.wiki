@@ -155,7 +155,7 @@ Install JumpScale on the 2nd node using remote ays
 
 ```
 ays install -n node.ssh -i node2
-Machine  IP: 192.168.57.22
+Machine  IP: 192.168.57.12
 SSH port [22]:
 login: root
 password: rooter
