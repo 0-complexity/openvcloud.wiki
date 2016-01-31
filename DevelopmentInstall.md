@@ -41,8 +41,25 @@ lxc.cgroup.devices.allow = b 259:* rwm
 lxc.rootfs = /var/lib/lxc/node1/rootfs
 lxc.utsname = node1
 lxc.mount = /var/lib/lxc/node1/fstab
+#for people who uses Ubuntu 15.x and have problems mounting loop devices on lxc
+lxc.aa_profile = unconfined
+```
+## Note for Ubuntu 15.x users
+
+If you're having trouble mounting loop devices inside the container please do the following
+
+#TODO ,,, IMPROVE
+
+```
+cd /usr/share/lxc/config ; sed -i 's/lxc.aa_profile[ ]=.*/lxc.aa_profile = unconfined/' *.conf
+
+cd /etc/apparmor.d/ ; for i in $(find | grep lxc);do ln -sf $(realpath $i) /etc/apparmor.d/disable/ ; apparmod_parser -R $(realpath $i) ; done
 ```
 
+to make sure that apparmor is really disabled for your lxc-start do
+```
+apparmor_status
+``` 
 ## Starting the containers
 
 ```
