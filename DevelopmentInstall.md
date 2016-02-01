@@ -226,8 +226,7 @@ Master node address: 192.168.57.22
 grid id: 321
 IP for gw_mgmt [10.199.0.2/22]:
 Please provide value for vnc.url of type str
- [novncenv.demo.greenitglobe.com]: 
-http://192.168.57.12:8091
+ \[novncenv.demo.greenitglobe.com\]: http://192.168.57.12:8091
 ```
 
 
