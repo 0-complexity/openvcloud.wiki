@@ -50,6 +50,8 @@ If you're having trouble mounting loop devices inside the container please do th
 
 #TODO ,,, IMPROVE
 
+## Just make sure that if you had a ``` lxc.aa_profile = unconfined ``` commented , make sure it's not commented 
+
 ```
 cd /usr/share/lxc/config ; sed -i 's/lxc.aa_profile[ ]=.*/lxc.aa_profile = unconfined/' *.conf
 
