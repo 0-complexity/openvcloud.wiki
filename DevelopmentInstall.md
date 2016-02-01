@@ -233,6 +233,29 @@ http://192.168.57.12:8091
 
 Configure the vpool on OVS in their portal.
 
+On your browser go to the ip address of the cpu node.
+and login using admin:admin
+
+![1](https://git.aydo.com/0-complexity/openvcloud/uploads/d1e409aaab31da436b15c43b156e3a52/1.png)
+
+Configure the cache partition
+
+![2](https://git.aydo.com/0-complexity/openvcloud/uploads/2ce3da0ca9bb54b49f138d177adb151a/2.png)
+
+Configure the db partition
+
+![3](https://git.aydo.com/0-complexity/openvcloud/uploads/c07584933fe23b0fecd89ef8f4a93e90/3.png)
+
+Add a new vPool with type Distributed FS
+
+![4](https://git.aydo.com/0-complexity/openvcloud/uploads/a2abf9864228af98cc9163d09e912bba/4.png)
+![5](https://git.aydo.com/0-complexity/openvcloud/uploads/972456515f8536eb3087b18ea93d8ef3/5.png)
+
+And now you have the vPool
+
+![6](https://git.aydo.com/0-complexity/openvcloud/uploads/a4ef347bb9b2ce633d1278e77ec1f671/6.png)
+
+
 Install the images
 
 ```
