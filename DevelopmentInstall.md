@@ -234,6 +234,7 @@ http://192.168.57.12:8091
 Configure the vpool on OVS in their portal.
 
 On your browser go to the ip address of the cpu node.
+
 and login using admin:admin
 
 ![1](https://git.aydo.com/0-complexity/openvcloud/uploads/d1e409aaab31da436b15c43b156e3a52/1.png)
@@ -259,7 +260,9 @@ And now you have the vPool
 ![6](https://git.aydo.com/0-complexity/openvcloud/uploads/a4ef347bb9b2ce633d1278e77ec1f671/6.png)
 
 
-Install the images
+On the master node from /remote directory
+
+Install the images.
 
 ```
 ays install -n image_openwrt -tt node.ssh -tn node2
