@@ -249,6 +249,7 @@ Configure the db partition
 Add a new vPool with type Distributed FS
 
 ![4](https://git.aydo.com/0-complexity/openvcloud/uploads/a2abf9864228af98cc9163d09e912bba/4.png)
+
 ![5](https://git.aydo.com/0-complexity/openvcloud/uploads/972456515f8536eb3087b18ea93d8ef3/5.png)
 
 And now you have the vPool
