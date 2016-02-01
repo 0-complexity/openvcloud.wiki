@@ -252,6 +252,8 @@ Add a new vPool with type Distributed FS
 
 ![5](https://git.aydo.com/0-complexity/openvcloud/uploads/972456515f8536eb3087b18ea93d8ef3/5.png)
 
+And then you can leave everything as it is.
+
 And now you have the vPool
 
 ![6](https://git.aydo.com/0-complexity/openvcloud/uploads/a4ef347bb9b2ce633d1278e77ec1f671/6.png)
