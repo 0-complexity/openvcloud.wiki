@@ -46,22 +46,6 @@ lxc.aa_profile = unconfined
 ```
 ## Note for Ubuntu 15.x users
 
-If you're having trouble mounting loop devices inside the container please do the following
-
-#TODO ,,, IMPROVE
-
-## Just make sure that if you had a ``` lxc.aa_profile = unconfined ``` commented , make sure it's not commented 
-
-```
-cd /usr/share/lxc/config ; sed -i 's/lxc.aa_profile[ ]=.*/lxc.aa_profile = unconfined/' *.conf
-
-cd /etc/apparmor.d/ ; for i in $(find | grep lxc);do ln -sf $(realpath $i) /etc/apparmor.d/disable/ ; apparmod_parser -R $(realpath $i) ; done
-```
-
-to make sure that apparmor is really disabled for your lxc-start do
-```
-apparmor_status
-``` 
 ## Starting the containers
 
 ```
