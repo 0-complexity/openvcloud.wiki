@@ -26,6 +26,8 @@ tar xf trusty.tar.gz
 
 #### Validating the config
 
+Make sure to replace <containername> with your actual container name
+
 ```
 lxc.include = /usr/share/lxc/config/ubuntu.common.conf
 # Container specific configuration
@@ -38,21 +40,28 @@ lxc.network.link = lxcbr0 # replace with your brdige
 #loop + loop partitions
 lxc.cgroup.devices.allow = b 7:* rwm
 lxc.cgroup.devices.allow = b 259:* rwm
-lxc.rootfs = /var/lib/lxc/node1/rootfs
-lxc.utsname = node1
-lxc.mount = /var/lib/lxc/node1/fstab
+lxc.rootfs = /var/lib/lxc/<containername>/rootfs
+lxc.utsname = <containername>
+lxc.mount = /var/lib/lxc/<containername>/fstab
 #for people who uses Ubuntu 15.x and have problems mounting loop devices on lxc
 lxc.aa_profile = unconfined
 ```
-## Note for Ubuntu 15.x users
 
-## Starting the containers
+
+
+## Cloning the containers
 
 ```
 lxc-clone -s plaintrusty ovc
 lxc-clone -s plaintrusty node1
 ```
 
+## Starting the containers
+
+```
+lxc-start -d -n ovc
+lxc-start -d -n node1
+```
 ## Install JumpScale
 
 ```
