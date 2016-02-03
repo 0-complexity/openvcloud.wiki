@@ -44,10 +44,8 @@ lxc.rootfs = /var/lib/lxc/<containername>/rootfs
 lxc.utsname = <containername>
 lxc.mount = /var/lib/lxc/<containername>/fstab
 #for people who uses Ubuntu 15.x and have problems mounting loop devices on lxc
-lxc.aa_profile = unconfined
+lxc.aa_profile = lxc-container-default-with-mounting
 ```
-
-
 
 ## Cloning the containers
 
