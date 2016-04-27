@@ -65,9 +65,9 @@ lxc-start -d -n node1
 ```
 sudo -s
 #if ubuntu is in recent state & apt get update was done recently
-export AYSBRANCH=7.0
-export JSBRANCH=7.0
-cd /tmp;rm -f install.sh;curl -k https://raw.githubusercontent.com/Jumpscale/jumpscale_core7/master/install/install.sh > install.sh;bash install.sh
+export AYSBRANCH=7.1
+export JSBRANCH=7.1
+cd /tmp;rm -f install.sh;curl -k https://raw.githubusercontent.com/Jumpscale7/jumpscale_core7/7.1/install/install.sh > install.sh;bash install.sh
 ```
 
 Edit /opt/jumpscale7/hrd/system/atyourservice.hrd
@@ -76,8 +76,8 @@ Add
 
 ```
 metadata.openvcloud             =
-    branch:'2.0',
-    url:'https://git.aydo.com/0-complexity/openvcloud_ays',
+    branch:'2.1',
+    url:'https://github.com/0-complexity/openvcloud_ays',
 ```
 
 If you like using your ssh key change
@@ -136,7 +136,7 @@ Now we have a running master with host mongodb osis agentcontroller and portals
 
 ## Install cpu node
 
-On the physical node locate `https://git.aydo.com/0-complexity/openvcloud/blob/master/scripts/dev/createdevs`
+On the physical node locate `https://github.com/0-complexity/openvcloud/blob/2.1/scripts/dev/createdevs`
 run it with the ip of the cpu node
 This script will create loopback devices required for OVS to be configured. You need to run this each time you restart your LXC or physical machine.
 
