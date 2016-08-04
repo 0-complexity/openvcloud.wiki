@@ -19,3 +19,9 @@ git checkout -B 2.1 origin/2.1
 cp /opt/code/git/binary/openvcloud_ssloffloader/ovc /opt/nginx/cfg/sites-enabled/ovc
 ays configure -n ssloffloader
 ```
+
+On ovc_master
+```
+sed -i "s/space = 'wiki_gcb'/space = 'vdc'/g" /opt/jumpscale7/hrd/apps/jumpscale__portal__main/service.hrd
+ays restart -n portal
+```
