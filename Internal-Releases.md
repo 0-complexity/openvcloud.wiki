@@ -5,7 +5,7 @@ Exposes /vdc/ and /g8vdc/
 ## Manual update steps.
 Follow regular install procedure followed by
 
-on ovc_gig
+on ovc_git
 ```
 ays install -n ms1_frontend -r -tt node.ssh -tn ovc_master
 ays install -n g8vdc -tt node.ssh -tn ovc_master
