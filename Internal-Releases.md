@@ -7,6 +7,7 @@ Follow regular install procedure followed by
 
 on ovc_git
 ```
+find -name '*.hrd' -exec sed -i 's/0b14/0b16/g' {} \;
 ays install -n ms1_frontend -r -tt node.ssh -tn ovc_master
 ays install -n g8vdc -tt node.ssh -tn ovc_master
 ```
