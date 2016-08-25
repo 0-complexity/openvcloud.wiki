@@ -25,4 +25,5 @@ On ovc_master
 ```
 sed -i "s/space = 'wiki_gcb'/space = 'vdc'/g" /opt/jumpscale7/hrd/apps/jumpscale__portal__main/service.hrd
 ays restart -n portal
+echo "scl = j.clients.osis.getNamespace('system'); scl.health.deleteSearch({'cmd': 'jumpscale_check_disks'})" | js
 ```
