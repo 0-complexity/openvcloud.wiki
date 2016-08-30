@@ -1,3 +1,14 @@
+#2.1.0b17
+
+## Manual update steps.
+Follow regular install procedure followed by
+
+on ovc_git
+```
+find -name '*.hrd' -exec sed -i 's/0b16/0b17/g' {} \;
+ays install -n ms1_frontend -r -tt node.ssh -tn ovc_master
+```
+
 #2.1.0b16
 ## Features
 Exposes /vdc/ and /g8vdc/
