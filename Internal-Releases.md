@@ -52,3 +52,5 @@ sed -i "s/space = 'wiki_gcb'/space = 'vdc'/g" /opt/jumpscale7/hrd/apps/jumpscale
 ays restart -n portal
 echo "scl = j.clients.osis.getNamespace('system'); scl.health.deleteSearch({'cmd': 'jumpscale_check_disks'})" | js
 ```
+
+Install the controller : see https://github.com/0-complexity/openvcloud/wiki/Installation-of-a-controller-for-the-self-healing-system.
