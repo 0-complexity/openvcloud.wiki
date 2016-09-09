@@ -1,3 +1,17 @@
+#2.1.5b3
+## Before normal update
+On git node
+
+```
+cd {envrepo}
+jspython ../../0-complexity/openvcloud/scripts/update/update-ays.py --self --tag-js=7.1.5b3 --tag-ovc=2.1.5b3
+ays install -n selfhealing_jumpscripts -tt node.ssh -tn ovc_master
+```
+
+## Nomral update.
+Follow regular install procedure
+
+
 #2.1.0b17
 
 ## Manual update steps.
