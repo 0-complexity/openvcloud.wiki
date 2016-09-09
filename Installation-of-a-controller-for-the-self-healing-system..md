@@ -29,6 +29,33 @@ Local port to forward: 8086
 change the listen address of the redis system on all the nodes.  
 ```
 
+Update grafana to last version
+```bash
+# remove the old grafana service
+mv /opt/code/github/gig-projects/env_be-g8-2/services/jumpscale__node.ssh__ovc_master/jumpscale__grafana__main /tmp
+# check the admin password that was configured
+cat /tmp/jumpscale__grafana__main/service.hrd
+# install new version
+ays install -r -n grafana -i main --parent 'jumpscale__node.ssh__ovc_master'
+GRAFANA: Influxdb connection [main]: main
+GRAFANA: Admin password: LzLSy1sdfsfs # used the same password as before
+```
+Connect to the master VM, update the grafana config
+```bash
+vim /opt//grafana/conf/defaults.ini
+```
+in the config change  
+`root_url = %(protocol)s://%(domain)s:%(http_port)s/` to `https://be-g8-2.demo.greenitglobe.com/grafana`  
+in the auth.anonymous section, change  
+`enabled = false` to `enabled = true`  
+and  
+`org_role = Viewer` to `org_role = Admin`
+
+Then restart grafana
+```bash
+ays restart -n grafana
+```
+
 ## On the controller
 
 ### install influxdb docker
