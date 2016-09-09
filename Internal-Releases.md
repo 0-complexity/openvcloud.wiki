@@ -53,4 +53,4 @@ ays restart -n portal
 echo "scl = j.clients.osis.getNamespace('system'); scl.health.deleteSearch({'cmd': 'jumpscale_check_disks'})" | js
 ```
 
-Install the controller : see https://github.com/0-complexity/openvcloud/wiki/Installation-of-a-controller-for-the-self-healing-system.
+Install the controller : see [[Installation-of-a-controller-for-the-self-healing-system.]]
