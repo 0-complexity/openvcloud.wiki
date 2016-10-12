@@ -1,3 +1,11 @@
+#2.1.5 12/10/16 16:24 GMT+2
+
+Run normal update
+Afterwards on master run
+```
+jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/migratepublicpools.py
+```
+
 #2.1.5b3
 ## Before normal update
 On git node
