@@ -1,3 +1,15 @@
+#2.1.5 24/10/16 17:31 GMT+2
+
+Run normal update
+Afterwards on master run
+
+```python
+mcl = j.clients.mongodb.getByInstance('main')
+mcl.cloudbroker.image.update({'gid': None}, {'$set': {'gid': j.application.whoAmI.gid}}, multi=True)
+mcl.libvirt.image.update({'gid': None}, {'$set': {'gid': j.application.whoAmI.gid}}, multi=True)
+```
+
+
 #2.1.5 12/10/16 16:24 GMT+2
 
 Run normal update
