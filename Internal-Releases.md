@@ -1,3 +1,14 @@
+#2.1.6 12/12/16 15:45 GMT+2
+Run normal update
+
+Afterwars on storage master nodes do:
+```
+roles = j.application.config.getList('grid.node.roles')
+roles.append('storagemaster')
+j.application.config.set('grid.node.roles', roles)
+j.atyourservice.get(name='jsagent', instance='main').restart()
+```
+
 #2.1.5 03/11/16 11:13 GMT+4
 Run normal update
 Afterwards on master run
