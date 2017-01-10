@@ -12,6 +12,7 @@ jspython /opt/code/github/0-complexity/openvcloud/scripts/ovs/alba-create-user.p
 [+] alba secret: 5KloVQ2YanxOZUZT4rvXPgTkW05TEzIk1W3ZhB1HOomy1KfU4Dxpu4UHyyqxuq6C
 ```
 
+## on all ovs masters
 ### Resetting the ovs oauth
 
 ```
