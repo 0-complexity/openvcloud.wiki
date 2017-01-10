@@ -2,9 +2,7 @@
 
 ## on any ovs master
 
-We need to resync the ovs api keys.
-To do this run the following script
-
+### Resyncing API keys
 ```
 jspython /opt/code/github/0-complexity/openvcloud/scripts/ovs/alba-create-user.py
 [+] managing users
@@ -12,6 +10,12 @@ jspython /opt/code/github/0-complexity/openvcloud/scripts/ovs/alba-create-user.p
 [+] adding "alba" oauth2 client
 [+] alba client id: 31cd8288-2a2f-4cbb-8a9d-292c19121bb2
 [+] alba secret: 5KloVQ2YanxOZUZT4rvXPgTkW05TEzIk1W3ZhB1HOomy1KfU4Dxpu4UHyyqxuq6C
+```
+
+### Resetting the ovs oauth
+
+```
+ays configure -n openvstorage_oauth
 ```
 
 ## on master
