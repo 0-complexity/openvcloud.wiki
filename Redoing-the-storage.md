@@ -17,6 +17,7 @@ jspython /opt/code/github/0-complexity/openvcloud/scripts/ovs/alba-create-user.p
 
 ```
 ays configure -n openvstorage_oauth
+ays start -n nginx
 ```
 
 ## on master
