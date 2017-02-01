@@ -1,3 +1,12 @@
+#2.1.7 01/02/17 09:36 GMT+2
+Run normal update
+
+Afterwars on master do:
+```
+jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/migratenetworkids.py
+[*] Add networkids for 666
+```
+
 #2.1.6 12/12/16 15:45 GMT+2
 Run normal update
 
