@@ -1,0 +1,112 @@
+### You can migrate vms by following the following procedure:
+* **First** you have to halt the vm you want to migrate first then copy the disk and convert it to qcow2 so it allocate it's actual size and to be easier to move
+
+```
+$ qemu-img convert -f raw -O qcow2 original-image.raw  image-converted.qcow2
+```
+
+* **Second** go to the env you want to migrate your vm to :-
+
+1. **Create** new vm with same specs Ram/Disk/Cpu..
+2. **Halt** the new vm from the Grid .
+3. **Remove** disk and cloudinit of the new vm.
+
+* **Then** Convert original disk to the same name of the new vm 
+
+```
+$ qemu-img convert -p -f qcow2 -O raw base_image_362.qcow2 openvstorage+tcp:node_ip:ovs_port/vm-new_vm_number/same_disk_name 
+```
+**_Like this:-_**
+
+```
+$ qemu-img convert -p -f qcow2 -O raw base_image_362.qcow2 openvstorage+tcp:10.101.1.14:26203/vm-140/bootdisk-vm-140
+```
+
+* **Now** we have to change the disk guid in the xml of the new vm
+
+**First** get guid of the disk we just converted :
+
+From 'js' shell
+```
+In [1]: from CloudscalerLibcloud import openvstorage
+
+In [2]: vdisk = openvstorage.getVDisk('/mnt/vmstor/vm-9/bootdisk-vm-9.raw')
+
+In [3]: vdisk.guid
+Out[3]: 'e75b147a-1ae1-4df8-87eb-cfde64b927bf'
+
+```
+>####Copy the guid we will need it 
+
+**Second** update old guid in osis disk model with the new one
+
+**Then**   update xml in in osis domain model
+
+From 'js' shell
+
+```
+In [1]: ccl = j.clients.osis.getNamespace('cloudbroker')
+
+In [2]:      lcl = j.clients.osis.getNamespace('libcloud')
+
+In [3]: vm = ccl.vmachine.get(vm_number)     #like vm = ccl.vmachine.get(9)
+
+In [4]: vm.disks
+Out[4]: [14]
+
+In [5]: disk = ccl.disk.get(14)
+
+In [6]: disk.referenceId
+Out[6]: u'openvstorage+tcp://10.102.1.14:26203/vm-9/bootdisk-vm-9@e75b147a-1ae1-4df8-87eb-cfde64b927bf'
+
+In [7]: disk.referenceId = 'openvstorage+tcp://10.102.1.14:26203/vm-9/bootdisk-vm-9@New-GUID'
+
+In [8]: ccl.disk.set(disk)
+
+just to be sure the we updated to the new GUID
+
+In [9]: vm.referenceId
+Out[9]: u'openvstorage+tcp://10.102.1.14:26203/vm-9/bootdisk-vm-9@New-GUID'
+
+updating XMl with the new disk GUID
+
+In [10]: xml = lcl.libvirtdomain.get('domain_%s' % vm.referenceId)
+
+In [11]: print xml
+
+In [12]: d = open('test.xml', 'w')
+In [13]: d.write(xml)
+In [14]: d.close()
+
+```
+
+Now in new terminal window connect to the same node 
+
+Open vi test.xml and replace the old disk GUID with the new one and remove the part belong to cloudinit from the xml and save :x .
+
+Back to the first terminal 
+
+```
+
+In [14]: newxml = j.system.fs.fileGetContents('test.xml')
+
+In [15]: print newxml     #Just checking it has the new GUID 
+
+In [16]: vm.referenceId   #Just checking it has the new GUID
+
+In [17]: lcl.libvirtdomain.set(newxml , 'domain_%s' % vm.referenceId)
+
+In [18]: xml = lcl.libvirtdomain.get('domain_%s' % vm.referenceId)
+
+In [19]: print xml
+
+Should Print the xml with the new disk GUID
+
+```
+Pray :D
+
+Cross Finger (if you believe in that stuff)
+
+Start VM give it some time 
+
+voila it works :D 
