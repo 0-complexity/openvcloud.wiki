@@ -103,9 +103,6 @@ In [19]: print xml
 Should Print the xml with the new disk GUID
 
 ```
-Pray :D
-
-Cross Finger (if you believe in that stuff)
 
 Start VM give it some time 
 
