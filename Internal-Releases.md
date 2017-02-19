@@ -3,6 +3,7 @@ Run normal update
 
 Afterwars on master do:
 ```
+ays restart -n osis
 jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/migratenetworkids.py
 [*] Add networkids for 666
 ```
