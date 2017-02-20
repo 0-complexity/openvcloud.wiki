@@ -6,6 +6,12 @@ Afterwards on master do:
 mcl = j.clients.mongodb.getByInstance('main')
 mcl.cloudbroker.vmachine.update({'type': None}, {'$set': {'type': 'VIRTUAL'}}, multi=True)
 ```
+```
+rm -rf /opt/code/github/jumpscale7/jumpscale_portal/apps/gridportal/base/Grid/.macros/wiki/jumpscripts
+ays restart -n portal
+```
+
+
 #2.1.7 01/02/17 09:36 GMT+2
 Run normal update
 
