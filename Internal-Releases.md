@@ -1,3 +1,9 @@
+#2.1.7 22/02/17 15:06 GMT+2
+Run normal update
+
+Afterwards on master do:
+`jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/2017022_migraterouterosvlan.py`
+
 #2.1.7 19/02/17 16:42 GMT+2
 Run normal update
 
