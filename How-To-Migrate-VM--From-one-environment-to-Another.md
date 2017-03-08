@@ -104,7 +104,7 @@ In [14]: newxml = j.system.fs.fileGetContents('test.xml')
 
 In [15]: print newxml     #Just checking it has the new GUID 
 
-In [16]: vm.referenceId   #Just checking it has the new GUID
+In [16]: disk.referenceId   #Just checking it has the new GUID
 
 In [17]: lcl.libvirtdomain.set(newxml , 'domain_%s' % vm.referenceId)
 
