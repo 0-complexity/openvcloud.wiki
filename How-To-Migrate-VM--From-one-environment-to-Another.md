@@ -77,7 +77,7 @@ In [8]: ccl.disk.set(disk)
 
 just to be sure the we updated to the new GUID
 
-In [9]: vm.referenceId
+In [9]: disk.referenceId
 Out[9]: u'openvstorage+tcp://10.102.1.14:26203/vm-9/bootdisk-vm-9@New-GUID'
 
 updating XMl with the new disk GUID
