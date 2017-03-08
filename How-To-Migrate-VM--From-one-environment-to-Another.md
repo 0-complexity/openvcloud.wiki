@@ -11,6 +11,8 @@ $ qemu-img convert -f raw -O qcow2 original-image.raw  image-converted.qcow2
 2. **Halt** the new vm from the Grid .
 3. **Remove** disk and cloudinit of the new vm.
 
+* **Location of the files** is under stor-xx ( you have to identify it by the ip address given from the panel ) and /mnt/stor/ location.
+
 * **Then** Convert original disk to the same name of the new vm 
 
 ```
