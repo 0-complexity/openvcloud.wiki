@@ -13,6 +13,16 @@ $ qemu-img convert -f raw -O qcow2 original-image.raw  image-converted.qcow2
 
 * **Location of the files** is under stor-xx ( you have to identify it by the ip address given from the panel ) and /mnt/stor/ location.
 
+```
+root@stor-03:/mnt/vmstor/vm-2171# ls -Fal
+total 20971896
+drwxrwxr-x 1 ovs ovs        4096 Mar  8 10:55 ./
+drwxrwxr-x 1 ovs ovs        4096 Mar  8 10:55 ../
+-rwxrwxr-x 1 ovs ovs 21474836480 Mar  8 10:55 bootdisk-vm-2171.raw*
+-rwxrwxr-x 1 ovs ovs      376832 Mar  8 10:55 cloud-init-vm-2171.raw*
+root@stor-03:/mnt/vmstor/vm-2171# rm -f bootdisk-vm-2171.raw cloud-init-vm-2171.raw
+```
+
 * **Then** Convert original disk to the same name of the new vm 
 
 ```
