@@ -96,6 +96,18 @@ Now in new terminal window connect to the same node
 
 Open vi test.xml and replace the old disk GUID with the new one and remove the part belong to cloudinit from the xml and save :x .
 
+**Cloudinit will look something like this** 
+```
+            <disk device="cdrom" type="network">
+    <driver cache="none" io="threads" name="qemu" type="raw" />
+    <source name="vm-2176/cloud-init-vm-2176" protocol="openvstorage" vdiskguid="73116d58-137b-470c-b806-00949c9b4226">
+        <host name="10.108.3.21" port="26203" transport="tcp" />
+    </source>
+
+    <target bus="ide" dev="hdc" />
+</disk>
+```
+
 Back to the first terminal 
 
 ```
