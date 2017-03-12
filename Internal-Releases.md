@@ -14,8 +14,7 @@ mcl.cloudbroker.vmachine.update({'type': None}, {'$set': {'type': 'VIRTUAL'}}, m
 ```
 ```
 rm -rf /opt/code/github/jumpscale7/jumpscale_portal/apps/gridportal/base/Grid/.macros/wiki/jumpscripts
-ln /opt/code/github/jumpscale7/jumpscale_portal/apps/portalbase/system/system__audits
--s /opt/jumpscale7/apps/portals/portalbase/system/system__audits
+ln -s /opt/code/github/jumpscale7/jumpscale_portal/apps/portalbase/system/system__audits /opt/jumpscale7/apps/portals/portalbase/system/system__audits
 ays restart -n portal
 ```
 
