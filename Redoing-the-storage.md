@@ -23,7 +23,7 @@ ays start -n nginx
 ## on master
 
 ```
-jspython /opt/code/github/0-complexity/openvcloud/scripts/dev/cleanup.py --images
+jspython /opt/code/github/0-complexity/openvcloud/scripts/dev/cleanup.py --images --acount
 ays restart -n portal
 ```
 
