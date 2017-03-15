@@ -131,3 +131,36 @@ Should Print the xml with the new disk GUID
 Start VM give it some time 
 
 voila it works :D 
+
+**Notes**
+
+For windows 2012/2016 and 10 that are UEFI enabled the following changes should be also performed. 
+```
+apt-get install ovmf # this should run on all CPU nodes. 
+```
+
+The XML File should also contain the following additional elements:
+```
+        <os>
+            <type arch="x86_64" machine="pc-1.3">hvm</type>
+		    <loader readonly='yes' type='rom'>/usr/share/ovmf/OVMF.fd</loader>  <!-- This part is added -->
+            <boot dev="hd" />
+        </os>
+```
+
+Also under the disk configuration, 
+
+```
+           <disk device="disk" type="network">
+              <driver cache="none" io="threads" name="qemu" type="raw" />
+                 <source name="vm-2183/bootdisk-vm-2183" protocol="openvstorage" vdiskguid="d536d2c5-3aee-43bf-b3aa-a7cdd6bf8e51">
+                   <host name="10.108.3.22" port="26203" transport="tcp" />
+                </source>
+<!-- this should be added as well -->
+           <backingStore/>
+            <target dev='hda' bus='ide'/>
+             <alias name='ide0-0-0'/>
+             <address type='drive' controller='0' bus='0' target='0' unit='0'/>
+<!-- until here -->
+          </disk>
+```
