@@ -1,7 +1,7 @@
 ## Installation
 
 0. Start an ssh agent and add your keys
-1. Download this file https://raw.githubusercontent.com/0-complexity/openvcloud/3.0/scripts/install/80-dockerinstallation.sh
+1. Download this file https://github.com/0-complexity/openvcloud/blob/3.0/scripts/install/80-dockerinstallation.sh
 2. bash 80-dockerinstallation.sh
 3. You will then get the ip that you can use to connect to the docker.
 4. ssh to the docker
