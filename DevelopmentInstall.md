@@ -18,8 +18,12 @@ optional arguments:
                         itsyouonline client id
   --itsyouonline-client-secret ITSYOUONLINE_CLIENT_SECRET
                         itsyouonline client secret
+  --orchestrator-api ORCHESTRATOR_API
+                        0-orchestrator api URL
   --publichost PUBLICHOST
                         public host
+  --public-vlan PUBLIC_VLAN
+                        VLAN of public network
   --publicip-netmask PUBLICIP_NETMASK
                         netmask for the public network
   --publicip-start PUBLICIP_START
@@ -35,4 +39,6 @@ optional arguments:
 jspython /opt/code/github/0-complexity/openvcloud/scripts/install/90-postinstallation.py \
     --itsyouonline-client-id deboeckj --itsyouonline-client-secret="-djjvZc84K6..." \
     --publichost 192.168.16.241 --publicip-netmask 24 --publicip-start 10.0.3.10 \
-    --publicip-end 10.0.3.100 --publicip-gateway 10.0.3.254 --develop
+    --publicip-end 10.0.3.100 --publicip-gateway 10.0.3.254 --public-vlan 101 \
+    --orchestrator-api 'http://10.147.11.13:5000' --develop
+```
