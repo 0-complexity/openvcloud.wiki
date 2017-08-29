@@ -4,11 +4,11 @@ New stuff:
 * Fixes in portforwards
 * New routeros images
 * disk.limitIO has more options than iops alone
-* new api to run routero script
+* new api to run routeros script
 
 Run normal update
 
-Afterwards on git node in environment director run
+Afterwards on git node in environment directory run
 ```
 for node in `find -type d -name 'openvcloud__vfwnode__main'`; do
   node="$(echo "$(basename $(dirname $node))" | awk -F "__" '{print $3}')"
