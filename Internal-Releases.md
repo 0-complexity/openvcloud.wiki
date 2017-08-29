@@ -1,10 +1,28 @@
-#2.1.7 22/02/17 15:06 GMT+2
+# 2.1.7 29/08/17 21:45 GMT+2
+
+New stuff:
+* Fixes in portforwards
+* New routeros images
+* disk.limitIO has more options than iops alone
+* new api to run routero script
+
+Run normal update
+
+Afterwards on git node in environment director run
+```
+for node in `find -type d -name 'openvcloud__vfwnode__main'`; do
+  node="$(echo "$(basename $(dirname $node))" | awk -F "__" '{print $3}')"
+  ays execute -tt node.ssh -tn "$node" --cmd "ays install -n vfwnode -r"
+done
+```
+
+# 2.1.7 22/02/17 15:06 GMT+2
 Run normal update
 
 Afterwards on master do:
 `jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/2017022_migraterouterosvlan.py`
 
-#2.1.7 19/02/17 16:42 GMT+2
+# 2.1.7 19/02/17 16:42 GMT+2
 Run normal update
 
 Afterwards on master do:
@@ -19,7 +37,7 @@ ays restart -n portal
 ```
 
 
-#2.1.7 01/02/17 09:36 GMT+2
+# 2.1.7 01/02/17 09:36 GMT+2
 Run normal update
 
 Afterwars on master do:
@@ -29,7 +47,7 @@ jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/migratenetwo
 [*] Add networkids for 666
 ```
 
-#2.1.6 12/12/16 15:45 GMT+2
+# 2.1.6 12/12/16 15:45 GMT+2
 Run normal update
 
 Afterwars on storage master nodes do:
@@ -40,7 +58,7 @@ j.application.config.set('grid.node.roles', roles)
 j.atyourservice.get(name='jsagent', instance='main').restart()
 ```
 
-#2.1.5 03/11/16 11:13 GMT+4
+# 2.1.5 03/11/16 11:13 GMT+4
 Run normal update
 Afterwards on master run
 
@@ -48,7 +66,7 @@ Afterwards on master run
 jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/ids_dashes.py
 ```
 
-#2.1.5 24/10/16 17:31 GMT+2
+# 2.1.5 24/10/16 17:31 GMT+2
 
 Run normal update
 Afterwards on master run
@@ -60,7 +78,7 @@ mcl.libvirt.image.update({'gid': None}, {'$set': {'gid': j.application.whoAmI.gi
 ```
 
 
-#2.1.5 12/10/16 16:24 GMT+2
+# 2.1.5 12/10/16 16:24 GMT+2
 
 Run normal update
 Afterwards on master run
@@ -68,7 +86,7 @@ Afterwards on master run
 jspython /opt/code/github/0-complexity/openvcloud/scripts/migration/migratepublicpools.py
 ```
 
-#2.1.5b3
+# 2.1.5b3
 ## Before normal update
 On git node
 
@@ -82,7 +100,7 @@ ays install -n selfhealing_jumpscripts -tt node.ssh -tn ovc_master
 Follow regular install procedure
 
 
-#2.1.0b17
+# 2.1.0b17
 
 ## Manual update steps.
 Follow regular install procedure followed by
@@ -93,7 +111,7 @@ find -name '*.hrd' -exec sed -i 's/0b16/0b17/g' {} \;
 ays install -n ms1_frontend -r -tt node.ssh -tn ovc_master
 ```
 
-#2.1.0b16
+# 2.1.0b16
 ## Features
 Exposes /vdc/ and /g8vdc/
 
