@@ -1,3 +1,13 @@
+# 2.1.7 25/09/17 09:05 GMT+2
+
+Run normal update
+Login to ovc_master
+```
+rm -rf /opt/jumpscale7/apps/portals/^Cin/base/CBGrid/.macros/wiki/storagenodes
+ays restart -n portal
+```
+
+
 # 2.1.7 29/08/17 21:45 GMT+2
 
 New stuff:
