@@ -1,6 +1,6 @@
 # 2.1.7 25/09/17 09:05 GMT+2
 
-Run normal update
+Run normal update  
 Login to ovc_master
 ```
 rm -rf /opt/jumpscale7/apps/portals/main/base/CBGrid/.macros/wiki/storagenodes
