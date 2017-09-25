@@ -3,7 +3,7 @@
 Run normal update
 Login to ovc_master
 ```
-rm -rf /opt/jumpscale7/apps/portals/^Cin/base/CBGrid/.macros/wiki/storagenodes
+rm -rf /opt/jumpscale7/apps/portals/main/base/CBGrid/.macros/wiki/storagenodes
 ays restart -n portal
 ```
 
