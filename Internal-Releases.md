@@ -1,3 +1,14 @@
+# 2.2.0 08/10/17 02:22 GMT+2
+Run normal update
+Login to controller and run
+```
+for node in cpu-{01..40}; do for vm in `ssh root@$node virsh list --name --all | grep vm`; do ssh root@$node virsh
+ undefine $vm; done ; done
+```
+> Note
+This will make all VMs their xmls volatile this is to prevent operations team to start a VM manually. Make sure to run it for all amount of cpu nodes
+
+
 # 2.2.0 22/10/17 20:13 GMT+2
 
 Run normal update  
