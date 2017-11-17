@@ -3,10 +3,10 @@ Bugfixes on top of 2.2.0rc1
 * Do not store vm as peristant xml to prevent operations to start vms that have been started on another node
 * Make it possible to list sizes based on the location code
 * Bugfix in capacity planner
-** Capacityplanner now also considered reserved RAM for physical machine
+  * Capacityplanner now also considered reserved RAM for physical machine
 * Change default libvirt machine type to ubuntu to support modern OS like Windows 2016
 * Prevent portforward creation for vms that do not belong in CloudSpace which is passed in API
-** Fix UI issue to switch selected CloudSpace when changing vm id in the url
+  * Fix UI issue to switch selected CloudSpace when changing vm id in the url
 * Live migration does not require CPU nodes hostnames to be resolvable and forces datapath over backplane1
 * Stack Overview page shows summary of used memory + running vms and routeroses
 * Handle failure of vms beter dont leave vdisks behind
