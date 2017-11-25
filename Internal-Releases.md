@@ -1,3 +1,14 @@
+This document will expire once [976](https://github.com/0-complexity/openvcloud/issues/976) is implemented
+
+# 2.2.1 25/11/17 13:01 GMT+2
+Run normal update
+Login to master
+```
+jsac exec -o greenitglobe -n upgrade_2_2_1 -r cpunode -e -q process 
+```
+Verify all jobs `upgrade_2_2_1` on all cpunodes succeeeded.
+This extra step will patch apparmor and protect existing routeros their external IP
+
 # 2.2.0 08/11/17 02:22 GMT+2
 Run normal update
 Login to controller and run
