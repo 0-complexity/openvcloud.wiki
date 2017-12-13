@@ -1,4 +1,19 @@
 This document will expire once [976](https://github.com/0-complexity/openvcloud/issues/976) is implemented
+# 2.2.3 13/12/17 16:16 GMT+2
+## Update jsagent hrd to start with systemd instead of tmux
+
+Login to each node in the env and do the following
+1. `ays stop -n jsagent`
+2. open the `service.hrd` file `vim /opt/jumpscale7/hrd/apps/jumpscale__jsagent__main/service.hrd`
+3. change this line `cmd:'jspython'` to be `/usr/local/bin/jspython`
+4. change this line `startupmanager:'tmux',` to be `startupmanager:'upstart',`
+5. `ays start -n jsagent`
+6. make sure it is running in systemd with `systemctl status jsagent_main` on all nodes except for `ovcmaster` you can do `sv status jsagent_main` 
+```
+
+```
+Verify all jobs `upgrade_2_2_1` on all cpunodes succeeeded.
+This extra step will patch apparmor and protect existing routeros their external IP
 
 # 2.2.1 25/11/17 13:01 GMT+2
 Run normal update
