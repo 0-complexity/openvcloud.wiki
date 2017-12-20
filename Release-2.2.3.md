@@ -1,5 +1,9 @@
 # Release 2.2.3
 
+## Upgrade procedure
+
+[See](https://github.com/0-complexity/openvcloud/blob/master/docs/Upgrade/update-ovc.md)
+
 ## Issues fixed
 
 * [Resizing disk with more than 2T return 400 from portal but 500 using client ](https://github.com/0-complexity/openvcloud/issues/1119)
