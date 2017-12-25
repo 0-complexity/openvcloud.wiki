@@ -26,7 +26,7 @@ root@stor-03:/mnt/vmstor/vm-2171# rm -f bootdisk-vm-2171.raw cloud-init-vm-2171.
 * **Then** Convert original disk to the same name of the new vm 
 
 ```
-$ qemu-img convert -p -f qcow2 -O raw base_image_362.qcow2 openvstorage+tcp:node_ip:ovs_port/vm-new_vm_number/same_disk_name::username=edgeUser01:password=VHF9mWGWWuNPkUK2
+$ qemu-img convert -p -f qcow2 -O raw base_image_362.qcow2 openvstorage+tcp:node_ip:ovs_port/vm-new_vm_number/same_disk_name::username=xxx:password=xxx
 ```
 **_Like this:-_**
 
