@@ -81,7 +81,7 @@ In [9]: disk.referenceId
 Out[9]: u'openvstorage+tcp://10.102.1.14:26203/vm-9/bootdisk-vm-9@New-GUID'
 ```
 ###
-Then we need to delete metaiso disk of the vm to make sure that passwords and disk Guid will not change if vm restarted :
+Then we need to delete metaiso disk of the new vm to make sure that passwords and disk Guid will not change if vm restarted :
 open Js shell 
 ```
 In [78]: vm = ccl.vmachine.get(106)
@@ -97,6 +97,8 @@ Out[81]: [242, 244]
 In [82]: ccl.vmachine.set(vm)
 Out[82]: [106, False, True]
 ```
+Then make sure if port forwards are done and the same in both vms , then start it.
+
 
 **Notes**
 
