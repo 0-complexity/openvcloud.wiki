@@ -81,7 +81,7 @@ In [9]: disk.referenceId
 Out[9]: u'openvstorage+tcp://10.102.1.14:26203/vm-9/bootdisk-vm-9@New-GUID'
 ```
 ###
-Then we need to delete metaiso disk of the vm to make sure that passwords and disk Guid will not change if vm reseted or restarted :
+Then we need to delete metaiso disk of the vm to make sure that passwords and disk Guid will not change if vm restarted :
 open Js shell 
 ```
 In [78]: vm = ccl.vmachine.get(106)
