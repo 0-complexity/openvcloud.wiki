@@ -80,57 +80,21 @@ just to be sure the we updated to the new GUID
 In [9]: disk.referenceId
 Out[9]: u'openvstorage+tcp://10.102.1.14:26203/vm-9/bootdisk-vm-9@New-GUID'
 
-updating XMl with the new disk GUID
+Then we need to delete metaiso disk of the vm to make sure that passwords and disk Guid will not change if vm reseted or restarted :
+open Js shell 
+ 
+In [78]: vm = ccl.vmachine.get(106)
 
-In [10]: xml = lcl.libvirtdomain.get('domain_%s' % vm.referenceId)
+In [79]: vm.disks
+Out[79]: [242, 243, 244]
 
-In [11]: print xml
+In [80]: vm.disks.remove(243)
 
-In [12]: d = open('test.xml', 'w')
-In [13]: d.write(xml)
-In [14]: d.close()
+In [81]: vm.disks
+Out[81]: [242, 244]
 
-```
-
-Now in new terminal window connect to the same node 
-
-Open vi test.xml and replace the old disk GUID with the new one and remove the part belong to cloudinit from the xml and save :x .
-
-**Cloudinit will look something like this** 
-```
-            <disk device="cdrom" type="network">
-    <driver cache="none" io="threads" name="qemu" type="raw" />
-    <source name="vm-2176/cloud-init-vm-2176" protocol="openvstorage" vdiskguid="73116d58-137b-470c-b806-00949c9b4226">
-        <host name="10.108.3.21" port="26203" transport="tcp" />
-    </source>
-
-    <target bus="ide" dev="hdc" />
-</disk>
-```
-
-Back to the first terminal 
-
-```
-
-In [14]: newxml = j.system.fs.fileGetContents('test.xml')
-
-In [15]: print newxml     #Just checking it has the new GUID 
-
-In [16]: disk.referenceId   #Just checking it has the new GUID
-
-In [17]: lcl.libvirtdomain.set(newxml , 'domain_%s' % vm.referenceId)
-
-In [18]: xml = lcl.libvirtdomain.get('domain_%s' % vm.referenceId)
-
-In [19]: print xml
-
-Should Print the xml with the new disk GUID
-
-```
-
-Start VM give it some time 
-
-voila it works :D 
+In [82]: ccl.vmachine.set(vm)
+Out[82]: [106, False, True]
 
 **Notes**
 
