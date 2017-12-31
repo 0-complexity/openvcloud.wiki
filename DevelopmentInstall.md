@@ -65,9 +65,9 @@ lxc-start -d -n node1
 ```
 sudo -s
 #if ubuntu is in recent state & apt get update was done recently
-export AYSBRANCH=7.1
-export JSBRANCH=7.1
-cd /tmp;rm -f install.sh;curl -k https://raw.githubusercontent.com/Jumpscale7/jumpscale_core7/7.1/install/install.sh > install.sh;bash install.sh
+export AYSBRANCH=master
+export JSBRANCH=master
+cd /tmp;rm -f install.sh;curl -k https://raw.githubusercontent.com/Jumpscale7/jumpscale_core7/master/install/install.sh > install.sh;bash install.sh
 ```
 
 Edit /opt/jumpscale7/hrd/system/atyourservice.hrd
@@ -76,7 +76,7 @@ Add
 
 ```
 metadata.openvcloud             =
-    branch:'2.1',
+    branch:'master',
     url:'https://github.com/0-complexity/openvcloud_ays',
 ```
 
