@@ -72,7 +72,7 @@ cd /tmp;rm -f install.sh;curl -k https://raw.githubusercontent.com/Jumpscale7/ju
 
 Edit /opt/jumpscale7/hrd/system/atyourservice.hrd
 
-Add
+Add an empty line, then add the following
 
 ```
 metadata.openvcloud             =
