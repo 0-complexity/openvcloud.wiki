@@ -94,6 +94,8 @@ git.passwd                     = ssh
 
 ## Install cb_master_aio
 
+if you are using ssh key, add it to git.aydo and github then execute the following command
+
 ```
 ays install -n cb_master_aio
 root@ovc2:~# ays install -n cb_master_aio
