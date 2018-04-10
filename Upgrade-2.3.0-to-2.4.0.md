@@ -21,4 +21,3 @@ curl https://raw.githubusercontent.com/0-complexity/openvcloud/master/libs/agent
 jspython upgrade_cluster.py
 ```
 Follow progress at `/updating/`
-https://raw.githubusercontent.com/0-complexity/openvcloud/master/libs/agent-scripts/cloudbroker/upgrade_cluster.py
