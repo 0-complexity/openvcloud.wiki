@@ -1,7 +1,7 @@
 # This page describes the procedure to update from 2.3.0 to 2.4.0
 
 ## Update system-config
-Update system-confg on the docs.greenitglobe repo use [tool](https://github.com/0-complexity/openvcloud_installer/blob/development/scripts/migrations/migrate240) to convert file
+Update system-config on the docs.greenitglobe repo use [tool](https://github.com/0-complexity/openvcloud_installer/blob/development/scripts/migrations/migrate240) to convert file
 ```migrate240 convert --file system-config.yaml```
 Commit push
 
