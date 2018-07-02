@@ -20,8 +20,8 @@ sudo modprobe tun
 ```
 sudo -i
 cd /var/lib/lxc
-wget http://192.168.20.21/Images/LXC/trusty.tar.gz
-tar xf trusty.tar.gz
+wget http://192.168.20.21/Images/LXC/xenial.tar.gz
+tar xf xenial.tar.gz
 ```
 
 #### Validating the config
@@ -50,8 +50,8 @@ lxc.aa_profile = lxc-container-default-with-mounting
 ## Cloning the containers
 
 ```
-lxc-clone -s plaintrusty ovc
-lxc-clone -s plaintrusty node1
+lxc-clone -s xenial ovc
+lxc-clone -s xenial node1
 ```
 
 ## Starting the containers
@@ -135,11 +135,12 @@ grid id: 321
 ```
 
 Now we have a running master with host mongodb osis agentcontroller and portals
+Your probably want to setup `postfix` (`apt-get install postfix`)
 
 ## Install cpu node
 
-On the physical node locate `https://github.com/0-complexity/openvcloud/blob/2.1/scripts/dev/createdevs`
-run it with the ip of the cpu node
+On the physical node locate `https://github.com/0-complexity/openvcloud/blob/master/scripts/dev/createdevs`
+run it with the IP Address of the cpu node
 This script will create loopback devices required for OVS to be configured. You need to run this each time you restart your LXC or physical machine.
 
 ```
@@ -183,23 +184,10 @@ shell to use during ssh session
 Now lets install openvstorage on this node
 
 ```
-
-root@ovc2:~/remote# ays install -n openvstorage -tt node.ssh -tn node2
-OVS: Target node ip: 192.168.57.12
-OVS: Target node password: rooter
-OVS: Cluster name [kvm131]:
-OVS: Master Host Ip (leave empty for master installation)
-:
-OVS: Master Host Password (leave empty for master installation)
-:
-OVS: oauth id (leave empty to disable oauth)
-:
-OVS: oauth secret (leave empty to disable oauth)
-:
-OVS: oauth cpmplete authorize uri (leave empty to disable oauth)
-:
-OVS: oauth cpmplete token uri (leave empty to disable oauth)
-:
+root@ovc2:~/remote# cd /opt/code/github/0-complexity/openvcloud/scripts/dev/local/
+# bash preparenode
+# bash installovs.sh
+# ovs setup (choose all default) (local arakoon)
 ```
 
 Now we configure it to be part of OVC
