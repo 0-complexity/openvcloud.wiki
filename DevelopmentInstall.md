@@ -2,64 +2,16 @@
 
 ## Prerequisite 
 
-* Host capable of running LXC
+* Host capable of running docker
 * Kernel which contains openvswitch kvm and tun
 
-## Preperations on the host
+### Create Master
 
-```
-sudo modprobe kvm
-sudo modprobe openvswitch
-sudo modprobe tun
-```
-
-## Creating the containers
-
-### Getting the template
-
-```
-sudo -i
-cd /var/lib/lxc
-wget http://192.168.20.21/Images/LXC/xenial.tar.gz
-tar xf xenial.tar.gz
+```sh
+cd /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/
+./hostaddmaster
 ```
 
-#### Validating the config
-
-Make sure to replace <containername> with your actual container name
-
-```
-lxc.include = /usr/share/lxc/config/ubuntu.common.conf
-# Container specific configuration
-lxc.arch = amd64
-# Network configuration
-lxc.network.type = veth
-lxc.network.flags = up
-lxc.network.hwaddr = 00:16:3e:b5:eb:30
-lxc.network.link = lxcbr0 # replace with your brdige
-#loop + loop partitions
-lxc.cgroup.devices.allow = b 7:* rwm
-lxc.cgroup.devices.allow = b 259:* rwm
-lxc.rootfs = /var/lib/lxc/<containername>/rootfs
-lxc.utsname = <containername>
-lxc.mount = /var/lib/lxc/<containername>/fstab
-#for people who uses Ubuntu 15.x and have problems mounting loop devices on lxc
-lxc.aa_profile = lxc-container-default-with-mounting
-```
-
-## Cloning the containers
-
-```
-lxc-clone -s xenial ovc
-lxc-clone -s xenial node1
-```
-
-## Starting the containers
-
-```
-lxc-start -d -n ovc
-lxc-start -d -n node1
-```
 ## Install JumpScale
 
 ```
@@ -102,25 +54,11 @@ root@ovc2:~# ays install -n cb_master_aio
 WARNING: no system redis found (port 9999, needs to be installed as instance 'system').
 Please provide value for param.rootpasswd of type str
 : rooter
-Please provide value for param.publicip.gateway of type str
-: 192.168.57.254 # gateway of your LXC network
-Please provide value for param.publicip.netmask of type str
-: 255.255.255.0 #netmask of your LXC network
-Please provide value for param.publicip.start of type str
-: 192.168.57.240 # range within the LXC network
-Please provide value for param.publicip.end of type str
-: 192.168.57.250 # range within the LXC network
-url DCPM is hosted on (leave empty if no DCPM) eg: https://dcpmcustomer.demo.greenitglobe.com
-:
 url OpenvStorage is hosted on eg: https://ovscustomer.demo.greenitglobe.com
-: https://192.168.57.12 # IP of the cpu node LXC
+: https://172.17.1.10 # IP of the cpu node LXC
 url the gridportal is hosted on eg: https://customer.demo.greenitglobe.com
-: http://192.168.57.22 # IP of the master LXC
-public url of the oauth server eg: https://environment.demo.greenitglobe.com
-: http://192.168.57.22 # IP of the master LXC
+: http://172.17.0.2 # IP of the master LXC
 url for the defense shield eg: https://defensecurtomer.demo.greenitglobe.com
-: http://192.168.57.22 # IP of the master LXC
-url for the safekeeper eg; https://safekeepercustomer.demo.greenitglobe.com
 : http://192.168.57.22 # IP of the master LXC
 Environment name eg: demo [demo]: session # anything
 MAILCLIENT: SMTP Server [smtp.mandrillapp.com]: 127.0.0.1
@@ -137,7 +75,7 @@ grid id: 321
 Now we have a running master with host mongodb osis agentcontroller and portals
 Your probably want to setup `postfix` (`apt-get install postfix`)
 
-## Install cpu node
+### Install cpu node
 
 On the physical node locate `https://github.com/0-complexity/openvcloud/blob/master/scripts/dev/createdevs`
 run it with the IP Address of the cpu node
