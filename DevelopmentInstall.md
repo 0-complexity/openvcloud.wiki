@@ -63,10 +63,135 @@ Let's create the cpunode container
 ```
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/hostaddnode
 ...
+New node was setup connect via 'ssh -A 172.17.1.10'
+```
 
+Connect to the node and install OVS
+```
+ssh -A 172.17.1.10
+/opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstallovs
+```
+
+Let's configure OVS
+```
+ovs setup
++++++++++++++++++++++++++++++                                      
++++  Open vStorage Setup  +++                                      
++++++++++++++++++++++++++++++                                      
+                                                                   
++++ Setting up connections +++                                     
+                                                                   
+                                                                   
++++ Collecting cluster information +++                             
+                                                                   
+Avahi installed                                                    
+  [127.0.0.1] dbus already running                                 
+  [127.0.0.1] avahi-daemon started                                 
+No clusters found. Make a selection please:                        
+    1: Create a new cluster                                        
+    2: Join a cluster                                              
+  Select Nr: 1                                                     
+Select the public IP address of cpunode1. Make a selection please: 
+    1: 10.199.0.1                                                  
+    2: 10.240.0.1                                                  
+    3: 172.17.1.10                                                 
+  Select Nr: 3                                                     
+Please enter the cluster name: mycluster                           
+                                                                   
++++ Preparing node +++                                             
+                                                                   
+Setting up and exchanging SSH keys                                 
+Updating hosts file                                                
+                                                                   
++++ Setting up first node +++                                      
+                                                                   
+Setting up configuration management                                
+Use an external cluster? (y/[n]):                                  
+Setting up configuration Arakoon                                   
+Enable RDMA? (y/[n]):                                              
+Adding service watcher-config                                      
+  [172.17.1.10] watcher-config started                             
+Setting up Arakoon cluster ovsdb                                   
+Adding services                                                    
+Adding service volumerouter-consumer                               
+Adding service scheduled-tasks                                     
+Adding service watcher-framework                                   
+Adding service webapp-api                                          
+Adding service workers                                             
+Build configuration files                                          
+Setting up RabbitMQ                                                
+Setting up Memcached                                               
+Starting model services                                            
+  [172.17.1.10] memcached started                                  
+  [172.17.1.10] arakoon-ovsdb restarted                            
+Start model migration
+
++++ Finalizing setup +++
+
+Setting up Redis
+  [172.17.1.10] redis-server started
+Configuring/updating model
+Updating configuration files
+Starting services on 1st node
+  [172.17.1.10] memcached already running
+  [172.17.1.10] arakoon-ovsdb already running
+  [172.17.1.10] rabbitmq-server started
+  [172.17.1.10] rabbitmq-server restarted
+  [172.17.1.10] watcher-framework started
+  [172.17.1.10] watcher-config already running
+Check ovs-workers
+
++++ Running "nodeinstallation - firstnode" hooks +++
+
+Executing alba._add_base_configuration
+Executing albanode.model_albanodes
+  [172.17.1.10] support-agent started
+Avahi installed
+Announcing service
+  [172.17.1.10] avahi-daemon restarted
+First node complete
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++++  Open vStorage securely sends a minimal set of error, usage and health      +++
++++  information. This information is used to keep the quality and performance  +++
++++  of the code at the highest possible levels.                                +++
++++  Please refer to the documentation for more information.                    +++
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
++++  Setup complete.                                                 +++
++++  Point your browser to https://172.17.1.10 to use Open vStorage  +++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+A local ASD Manager was detected for which the setup will now be launched.
+
++++++++++++++++++++++++++++
++++  ASD Manager setup  +++
++++++++++++++++++++++++++++
+- Verifying distribution
+Select the public IP address to be used for the API. Make a selection please:
+    1: 10.199.0.1
+    2: 10.240.0.1
+    3: 172.17.1.10
+  Select Nr: 3
+Select the port to be used for the API [8500]:
+Select an IP address to be used for the ASDs or 'All' (All current and future interfaces: 0.0.0.0). Make a selection please:
+    1: 10.199.0.1
+    2: 10.240.0.1
+    3: 172.17.1.10
+    4: All
+  Select Nr:  [4]: 3
+Do you want to add another IP? (y/n): n
+Select the port to be used for the ASDs [8600]:
+- Starting watcher service
++++++++++++++++++++++++++++++++++++++
++++  ASD Manager setup completed  +++
++++++++++++++++++++++++++++++++++++++
 ```
 
 Configure the vpool on OVS in their portal.
+
+https://172.17.1.10
 
 On your browser go to the ip address of the cpu node.
 
@@ -95,20 +220,16 @@ And now you have the vPool
 ![6](https://git.aydo.com/0-complexity/openvcloud/uploads/a4ef347bb9b2ce633d1278e77ec1f671/6.png)
 
 
+Install the node
+```
+/opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstall
+```
+
+
 On the master node from /remote directory
 
 Install the images.
 
 ```
-ays install -n image_openwrt -tt node.ssh -tn node2
+ays install -n image_openwrt
 ```
-
-Install postfix so accounts send mail
-
-```
-apt-get  install postfix
-```
-
-Login to your portal with admin / rooter
-
-have fun
