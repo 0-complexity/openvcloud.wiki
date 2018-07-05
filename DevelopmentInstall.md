@@ -5,7 +5,7 @@
 * Host capable of running docker
 * Kernel which contains openvswitch kvm and tun
 * [openvcloud repo](https://github.com/0-complexity/openvcloud) cloned at `/opt/code/github/0-complexity/openvcloud`
-* Apparmor disabled on your host `systemctl disable apparmor; systemctl reboot`
+* Apparmor disabled on your host `sudo systemctl disable apparmor && sudo systemctl reboot`
 
 ### Clone repo
 
