@@ -83,3 +83,15 @@ https://172.17.1.10
 ```
 ays install -n image_openwrt
 ```
+
+## What to after rebooting your physical node (laptop)
+
+```
+sudo modprobe openvswitch
+sudo modprobe kvm
+sudo modprobe tun
+/opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/hostcreatedevs cpunode1
+docker start ovc
+docker start cpunode1
+# wait for couple of minutes all should come back
+```
