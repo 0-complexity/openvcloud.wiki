@@ -11,7 +11,7 @@
 
 ```
 mkdir -p /opt/code
-sudo chown $USER /opt/code
+sudo chown $USER -R /opt/code
 mkdir -p /opt/code/github/0-complexity/
 cd /opt/code/github/0-complexity/
 git clone git@github.com:0-complexity/openvcloud
