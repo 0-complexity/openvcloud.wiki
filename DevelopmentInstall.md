@@ -71,8 +71,8 @@ New node was setup connect via 'ssh -A 172.17.1.10'
 #### Connect to the node and install OVS + CPUNODE
 ```
 ssh -A 172.17.1.10
-/opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstallovs
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstall
+/opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstallovs
 ```
 
 Now you still need to configure the OVS backend and portal trough the OVS UI
