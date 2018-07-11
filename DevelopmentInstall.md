@@ -82,6 +82,10 @@ https://172.17.1.10
 
 ```
 ays install -n image_openwrt
+
+# in case you need it
+ays install -n image_ubuntu-1604
+ays install -n image_windows2012r2_standard
 ```
 
 ## What to after rebooting your physical node (laptop)
