@@ -100,10 +100,9 @@ docker start cpunode1
 # wait for couple of minutes all should come back
 ```
 
-## troubleshooting
-
+## troubleshooting notes
+#### Setup new cpunode on master
 If **cpunode1** container was reinstalled you can delete old **cpunode1** from master container with `cleanup.py` script:
-
 ``` sh
 jspython  cleanup.py --cpunode
 ```
