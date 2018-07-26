@@ -99,3 +99,12 @@ docker start ovc
 docker start cpunode1
 # wait for couple of minutes all should come back
 ```
+
+## troubleshooting
+
+If **cpunode1** container was reinstalled you can delete old **cpunode1** from master container with `cleanup.py` script:
+
+``` sh
+jspython  cleanup.py --cpunode
+```
+This script will also delete all accounts, vdc's and vms created on the cpunode.
