@@ -24,13 +24,13 @@ Creating the master is just one simple script which will create docker container
 ```sh
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/hostaddmaster
 ...
-New node was setup connect via 'ssh -A 172.17.1.1'
+New node was setup connect via 'ssh -A root@172.17.1.1'
 ```
 
 Continue inside the docker to install OpenvCloud master services.
 When asked for SMTP Server password just hit enter.
 ```sh
-ssh -A 172.17.1.1
+ssh -A root@172.17.1.1
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/masterinstall
 
 MAILCLIENT: SMTP Server password           
@@ -65,12 +65,12 @@ This will create loopdevices connected to backend files under `~/.cache/loopdevs
 ```
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/hostaddnode
 ...
-New node was setup connect via 'ssh -A 172.17.1.10'
+New node was setup connect via 'ssh -A root@172.17.1.10'
 ```
 
 #### Connect to the node and install OVS + CPUNODE
 ```
-ssh -A 172.17.1.10
+ssh -A root@172.17.1.10
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstall
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstallovs
 ```
