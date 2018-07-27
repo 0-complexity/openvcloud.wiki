@@ -88,7 +88,7 @@ ays install -n image_ubuntu-1604
 ays install -n image_windows2012r2_standard
 ```
 
-## What to after rebooting your physical node (laptop)
+## What to do after rebooting your physical node (laptop)
 
 ```
 sudo modprobe openvswitch
@@ -100,7 +100,7 @@ docker start cpunode1
 # wait for couple of minutes all should come back
 ```
 
-## troubleshooting notes
+## Troubleshooting notes
 #### Setup new cpunode on master
 If **cpunode1** container was reinstalled you can delete old **cpunode1** from master container with `cleanup.py` script:
 ``` sh
