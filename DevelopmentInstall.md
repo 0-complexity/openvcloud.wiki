@@ -104,6 +104,7 @@ docker start cpunode1
 #### Setup new cpunode on master
 If **cpunode1** container was reinstalled you can delete old **cpunode1** from master container with `cleanup.py` script:
 ``` sh
+cd /opt/code/github/0-complexity/openvcloud/scripts/dev/
 jspython  cleanup.py --cpunode
 ```
 This script will also delete all accounts, vdc's and vms created on the cpunode.
