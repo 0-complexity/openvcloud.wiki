@@ -75,9 +75,6 @@ ssh -A root@172.17.1.10
 /opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/nodeinstallovs
 ```
 
-Now you still need to configure the OVS backend and portal trough the OVS UI
-https://172.17.1.10
-
 #### Install the images.
 
 ```
