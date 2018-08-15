@@ -12,6 +12,25 @@ with the newly created manifest
 
 ## Build Images
 Image are build on top of each other and need to be build in the correct order.
+### Stage 1
+- 0-access
+- js7
+- js9
+- grafana-init
+- nginx
+- pxeboot
+- pxeboot-base
+- pxeboot-httpd
+- slightcar
+### Stage 2
+- cb_master (js7)
+- js9inst (js9)
+- management (js9)
+- nginx-init (js7)
+- pxeboot-init (pxeboot-base)
+- syncthing_sidecar (slightcar)
+### Stage 3
+- qa (cb_master)
 
 ## Write release notes
 Generate release notes with following script for all relevant repos
