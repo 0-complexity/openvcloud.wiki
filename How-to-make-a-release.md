@@ -16,7 +16,6 @@ Image are build on top of each other and need to be build in the correct order.
 - 0-access
 - js7
 - js9
-- grafana-init
 - nginx
 - pxeboot
 - pxeboot-base
@@ -24,6 +23,7 @@ Image are build on top of each other and need to be build in the correct order.
 - slightcar
 ### Stage 2
 - cb_master (js7)
+- grafana-init (js7)
 - js9inst (js9)
 - management (js9)
 - nginx-init (js7)
