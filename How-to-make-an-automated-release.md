@@ -1,9 +1,7 @@
 # Required steps
 
 ## Make the manifest
-Create a new manifest for the release:
-See https://github.com/0-complexity/home/tree/master/manifests
-We do not want to commit this manifest yet until all other steps are done.
+Create a new manifest for the release and push it to https://github.com/0-complexity/home/tree/master/manifests
 
 ## Trigger the build
 
