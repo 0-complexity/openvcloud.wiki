@@ -1,7 +1,7 @@
 # Required steps
 
 ## Make the manifest
-Create a new manifest for the release and push it to https://github.com/0-complexity/home/tree/master/manifests
+Create a new manifest for the release and push it to https://github.com/0-complexity/devmanifests/tree/master/manifests
 
 ## Trigger the build
 
@@ -20,6 +20,6 @@ Make your changes to the pre-release if any and then publish the release
 
 ## Commit the manifest
 
-Commit the manifest created in the first step to https://github.com/0-complexity/home
+Commit the manifest created in the first step to https://github.com/0-complexity/home/tree/master/manifests
 
 Now you have a release. 
