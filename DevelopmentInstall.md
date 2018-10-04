@@ -98,6 +98,18 @@ docker start cpunode1
 ```
 
 ## Troubleshooting notes
+#### If `nodeinstall` terminates due to openvstorage packages being unreachable
+Substitute content of `/etc/apt/sources.list.d/ovsaptrepo.list`
+with `deb http://gig:soh7iex7eijae6Ee@195.134.212.49:8056 fargo main`, make the same substitution in `/opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/_functions`.
+#### In case `nodeinstall` terminates with error:
+``` sh
+The following packages have unmet dependencies:
+ openvstorage-hc : PreDepends: openvstorage-backend (= 1.8.1-1) but it is not going to be installed
+                   PreDepends: openvstorage (>= 2.2.0) but it is not going to be installed
+E: Unable to correct problems, you have held broken packages.
+``` 
+degrade `pythondjango` version to 2.3.12-1
+
 #### Delete cpunode from master
 If **cpunode1** container was reinstalled you can delete old **cpunode1** from master container with `cleanup.py` script:
 ``` sh
