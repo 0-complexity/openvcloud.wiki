@@ -121,5 +121,9 @@ jspython  cleanup.py --cpunode
 ```
 This script will also delete all accounts, vdc's and vms created on the cpunode.
 
+### Before reinstalling `cpunode1`
+Might be necessary to clean up old loop devices.
+`rm -rf .cache/loopdevs/*`
+
 ### Add VM sizes
 To be able to create VMs from userportal, VM sizes have to be manually defined. It can be done from Admin portal -> Locations. Go to the location page, then choose action -> "Add New VM Size".
