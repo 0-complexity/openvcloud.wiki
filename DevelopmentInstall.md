@@ -101,14 +101,15 @@ docker start cpunode1
 #### If `nodeinstall` terminates due to openvstorage packages being unreachable
 Substitute content of `/etc/apt/sources.list.d/ovsaptrepo.list`
 with `deb http://gig:soh7iex7eijae6Ee@195.134.212.49:8056 fargo main`, make the same substitution in `/opt/code/github/0-complexity/openvcloud/scripts/dev/localnode/_functions`.
-#### In case `nodeinstall` terminates with error:
+#### In case `nodeinstall` on cpunode terminates with error:
 ``` sh
 The following packages have unmet dependencies:
  openvstorage-hc : PreDepends: openvstorage-backend (= 1.8.1-1) but it is not going to be installed
                    PreDepends: openvstorage (>= 2.2.0) but it is not going to be installed
 E: Unable to correct problems, you have held broken packages.
 ``` 
-degrade `pythondjango` version to 2.3.12-1
+ensure `pythondjangoframework` has version 2.3.12-1 on `cpunode1`
+`apt install python-djangorestframework=2.3.12-1`
 
 #### Cannot upload images with `ays install`
 Can happen if images were deleted from ftp server. Alternatively images can be added by adding them in portal `Cloudbroker->Images`  by url, for example `https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-arm64.img`
