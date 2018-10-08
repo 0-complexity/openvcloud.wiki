@@ -112,7 +112,7 @@ ensure `pythondjangoframework` has version 2.3.12-1 on `cpunode1`
 `apt install python-djangorestframework=2.3.12-1`
 
 #### Cannot upload images with `ays install`
-Can happen if images were deleted from ftp server. Alternatively images can be added by adding them in portal `Cloudbroker->Images`  by url, for example `https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-arm64.img`
+Can happen if images were deleted from ftp server. Alternatively images can be added by adding them in portal `Cloudbroker->Images`  by url, for example `https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img`
 
 #### Delete cpunode from master
 If **cpunode1** container was reinstalled you can delete old **cpunode1** from master container with `cleanup.py` script:
